@@ -1,0 +1,18 @@
+# Label normalization for CellAnnotator, derived from cl/releases/2026-11-13/cl-basic.owl by
+# datagen/make_label_normalization.py. A gold label or a prediction in from_id is read as to_id.
+from_id	from_label	to_id	to_label	rule
+CL:0001043	activated CD4-positive, alpha-beta T cell, human	CL:0000896	activated CD4-positive, alpha-beta T cell	species_twin
+CL:0001049	activated CD8-positive, alpha-beta T cell, human	CL:0000906	activated CD8-positive, alpha-beta T cell	species_twin
+CL:0001056	dendritic cell, human	CL:0000451	dendritic cell	species_twin
+CL:0001057	myeloid dendritic cell, human	CL:0000782	myeloid dendritic cell	species_twin
+CL:0001058	plasmacytoid dendritic cell, human	CL:0000784	plasmacytoid dendritic cell	species_twin
+CL:0001077	ILC1, human	CL:0001068	ILC1	species_twin
+CL:0001078	group 3 innate lymphoid cell, human	CL:0001071	group 3 innate lymphoid cell	species_twin
+CL:0001081	group 2 innate lymphoid cell, human	CL:0001069	group 2 innate lymphoid cell	species_twin
+CL:0019021	endothelial cell of periportal hepatic sinusoid	CL:1000398	endothelial cell of hepatic sinusoid	lobule_zonation
+CL:0019022	endothelial cell of pericentral hepatic sinusoid	CL:1000398	endothelial cell of hepatic sinusoid	lobule_zonation
+CL:0019026	periportal region hepatocyte	CL:0000182	hepatocyte	lobule_zonation
+CL:0019028	midzonal region hepatocyte	CL:0000182	hepatocyte	lobule_zonation
+CL:0019029	centrilobular region hepatocyte	CL:0000182	hepatocyte	lobule_zonation
+CL:0020002	mucosal-associated invariant T cell, human	CL:0000940	mucosal-associated invariant T cell	species_twin
+CL:4052055	mature NK T cell, human	CL:0000814	mature NK T cell	species_twin
