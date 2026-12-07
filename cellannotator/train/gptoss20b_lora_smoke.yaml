@@ -1,0 +1,59 @@
+# CellAnnotator stage 1, smoke run: 30 LoRA steps of gpt-oss-20b on one B200, to check the trained tokens, the
+# single-GPU expert LoRA path and the throughput before the full run. Launched through sft_checked.py from the
+# root of the checkout:
+#   PYTHONPATH=. python cellannotator/train/sft_checked.py cellannotator/train/gptoss20b_lora_smoke.yaml
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16   # bf16 weights; openai/gpt-oss-20b would dequantize MXFP4 at load
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001                  # the hub config ships 0.9, which would dominate the loss
+attn_implementation: flash_attention_4         # Blackwell; carries the live sinks and takes packed rows
+reset_sinks: false                             # train with the sinks the serving engine keeps on
+expert_parallel_size: 1
+
+# One row per assistant turn; each row ends on the turn to learn.
+dataset:
+- ./cellannotator/train/data/sft_train.jsonl
+test_size: 0.02
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort       # every row carries "low", the level the eval requests
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+# The turn marker, not the final-channel one: the analysis segment and the tool call train with the answer.
+assistant_message_template: <|start|>assistant
+train_on_last_assistant_only: true
+log_decoded_samples: true
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true                # each save is a merged model vLLM serves as is
+
+packing: true
+max_length: 8192                               # one packed row per step; Halo merges a larger batch into one row
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: false
+max_steps: 30
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+output_dir: checkpoints/cellannotator-lora-smoke
+eval_strategy: steps
+eval_steps: 30
+save_steps: 30
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
