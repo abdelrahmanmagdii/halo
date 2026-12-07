@@ -4,7 +4,8 @@ the parse check go to the halo-runs volume under eval/<name>/<items>-<count>/see
 
     modal run cellannotator/eval/modal_serve_eval.py --checkpoint checkpoints/<run>/checkpoint-<N> \
         [--items dev|eval] [--num-examples 20] [--seeds 0,1,2] [--require analysis+call,final] \
-        [--temperature 0.8] [--item-ids <JSON list of item ids> --out-name <directory under eval/>]
+        [--temperature 0.8] [--item-ids <JSON list of item ids> --out-name <directory under eval/>] \
+        [--items-file <items JSONL on the volume> --out-name <directory under eval/>]
 """
 
 import json
@@ -104,15 +105,22 @@ def serve_and_eval(
     temperature: float = 0.0,
     item_ids: list[str] | None = None,
     out_name: str = "",
+    items_file: str = "",
 ) -> dict:
     """Serve ``checkpoint`` (a directory on the volume, or a Hub id) and run the eval once per seed. Returns each
     run's exit code, result and parse check; ``num_examples`` 0 scores every item. ``item_ids`` scores those items
-    of the file instead, in that order, from a copy saved beside the outputs under eval/``out_name``."""
+    of the file instead, in that order, from a copy saved beside the outputs under eval/``out_name``.
+    ``items_file`` names an items file on the volume that replaces ``items`` and is scored whole. Raises if the
+    volume does not hold it."""
     on_volume = Path(SCRATCH) / checkpoint
     model = str(on_volume) if on_volume.is_dir() else checkpoint
     name = "-".join(Path(checkpoint).parts[-2:])
     out_root = Path(SCRATCH) / "eval" / (out_name or f"{name}/{items}-{num_examples or 'all'}")
     items_path = Path(CHECKOUT) / "cellannotator/eval/data" / ITEM_FILES[items]
+    if items_file:
+        items_path, num_examples = Path(SCRATCH) / items_file, 0
+        if not items_path.is_file():
+            raise FileNotFoundError(f"the volume holds no file {items_file}; upload it with `modal volume put`")
     if item_ids:
         out_root.mkdir(parents=True, exist_ok=True)
         save_item_subset(items_path, item_ids, out_root / "items.jsonl")
@@ -174,14 +182,28 @@ def main(
     temperature: float = 0.0,
     item_ids: str = "",
     out_name: str = "",
+    items_file: str = "",
 ) -> None:
     if items not in ITEM_FILES:
         raise SystemExit(f"--items must be one of {sorted(ITEM_FILES)}, got {items!r}")
-    if item_ids and not out_name:
-        raise SystemExit("--item-ids needs --out-name: the default output directory is named after --num-examples")
+    if (item_ids or items_file) and not out_name:
+        raise SystemExit(
+            "--item-ids and --items-file need --out-name: the default output directory is named after --items "
+            "and --num-examples"
+        )
     ids = json.loads(Path(item_ids).read_text(encoding="utf-8")) if item_ids else None
     outcome = serve_and_eval.remote(
-        checkpoint, items, num_examples, seeds, require, render_items, max_workers, temperature, ids, out_name
+        checkpoint,
+        items,
+        num_examples,
+        seeds,
+        require,
+        render_items,
+        max_workers,
+        temperature,
+        ids,
+        out_name,
+        items_file,
     )
     for run in outcome["runs"]:
         run["result"] = run["result"] and {k: run["result"][k] for k in ("complete", "n_items", "metrics", "tokens")}

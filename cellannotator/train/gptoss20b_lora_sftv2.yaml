@@ -1,0 +1,59 @@
+# CellAnnotator SFT v2: two epochs of LoRA on gpt-oss-20b over the v2 teacher rows, on one B200, from the base
+# weights. Each epoch ends with an evaluation on the held-out rows and a merged model.
+# Launched through sft_checked.py from the root of the checkout:
+#   PYTHONPATH=. python cellannotator/train/sft_checked.py cellannotator/train/gptoss20b_lora_sftv2.yaml
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16   # bf16 weights; openai/gpt-oss-20b would dequantize MXFP4 at load
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001                  # the hub config ships 0.9, which would dominate the loss
+attn_implementation: flash_attention_4         # Blackwell; carries the live sinks and takes packed rows
+reset_sinks: false                             # train with the sinks the serving engine keeps on
+expert_parallel_size: 1
+
+# One row per assistant turn; each row ends on the turn to learn.
+dataset:
+- ./cellannotator/train/data/sft_train.jsonl
+test_size: 0.02                                # split by row: the held-out rows share items with the trained ones
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort       # every row carries "low", the level the eval requests
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+# The turn marker, not the final-channel one: the analysis segment and the tool call train with the answer.
+assistant_message_template: <|start|>assistant
+train_on_last_assistant_only: true
+log_decoded_samples: true
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true                # each save is a merged model vLLM serves as is
+
+packing: true
+max_length: 8192                               # one packed row per step; Halo merges a larger batch into one row
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: false
+num_train_epochs: 2
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 0.05                             # below 1 it is a share of the run's steps
+seed: 42                                       # the trainer's default, pinned: it fixes the 2% split and the row order
+
+output_dir: checkpoints/cellannotator-lora-sftv2
+eval_strategy: epoch
+save_strategy: epoch
+# No save_total_limit: the run keeps its two saves, and Halo's disk check then asks room for one at a time.
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none

@@ -1,6 +1,7 @@
-"""gpt-oss-20b LoRA runs on one Modal B200, each through sft_checked.py: "smoke" (30 steps) and "stage1" (three
-epochs, a merged model per epoch). The job runs this checkout's ``halo/`` and ``scripts/``, laid over Halo's 1.3.0
-image at /checkout, because the image's own copy trains only the last segment of a gpt-oss turn.
+"""gpt-oss-20b LoRA runs on one Modal B200, each through sft_checked.py: "smoke" (30 steps), "stage1" (three epochs)
+and "sftv2" (two epochs), the last two with a merged model per epoch. The job runs this checkout's ``halo/`` and
+``scripts/``, laid over Halo's 1.3.0 image at /checkout, because the image's own copy trains only the last segment of a
+gpt-oss turn.
 
     CELLANNOTATOR_SFT_JSONL=<train.jsonl> modal run [--detach] cellannotator/train/modal_sft.py --run stage1
 """
@@ -102,7 +103,12 @@ def stage1(print_rows: int) -> int:
     return run_checked_sft("stage1", print_rows)
 
 
-RUNS = {"smoke": smoke, "stage1": stage1}
+@app.function(image=image, gpu="B200", volumes={SCRATCH: volume}, timeout=5400)
+def sftv2(print_rows: int) -> int:
+    return run_checked_sft("sftv2", print_rows)
+
+
+RUNS = {"smoke": smoke, "stage1": stage1, "sftv2": sftv2}
 
 
 @app.local_entrypoint()
