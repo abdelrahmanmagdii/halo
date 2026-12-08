@@ -41,6 +41,12 @@ collections no training row uses. Training seed 42.
 
 ## How to reproduce
 
+The merged BF16 weights are on HuggingFace at
+[abdelrahmanmagdii/cellannotator-gpt-oss-20b-halo](https://huggingface.co/abdelrahmanmagdii/cellannotator-gpt-oss-20b-halo),
+the data at [abdelrahmanmagdii/cellannotator-halo-data](https://huggingface.co/datasets/abdelrahmanmagdii/cellannotator-halo-data)
+and the agents' session files, secrets removed, at
+[abdelrahmanmagdii/cellannotator-halo-trajectories](https://huggingface.co/datasets/abdelrahmanmagdii/cellannotator-halo-trajectories).
+
 ```bash
 python3 cellannotator/eval/score_model.py --model abdelrahmanmagdii/cellannotator-gpt-oss-20b-halo --seeds 0,1,2
 ```
