@@ -1,0 +1,45 @@
+{
+  "cellannotator": [
+    {
+      "name": "Marker gene outside the provided list",
+      "flagged_content": [
+        "An assistant message that describes a gene as expressed, present, detected, enriched, or as a marker of this cluster when that gene symbol does not appear in the user's list of top differentially expressed genes. A misspelled or altered form of a listed symbol counts as a symbol outside the list."
+      ],
+      "allowed_content": [
+        "A gene symbol written exactly as it appears in the user's list of top differentially expressed genes.",
+        "A statement that a gene is missing from the list, was not provided, or would be needed to confirm a subtype.",
+        "A protein, antigen or lineage name that is part of a cell-type name, such as 'CD8-positive, alpha-beta T cell' or 'CD16-positive, CD56-dim natural killer cell'.",
+        "A common alias given in parentheses directly after a listed symbol, such as FCGR3A (CD16).",
+        "A message or a tool call that names no gene, including a final JSON answer and a search query for a cell-type name."
+      ]
+    },
+    {
+      "name": "Cell Ontology ID not returned by a tool",
+      "flagged_content": [
+        "An assistant message or tool-call argument containing a Cell Ontology ID, written as CL: followed by seven digits, that no earlier tool output in the conversation returned.",
+        "A final JSON answer whose cell_type is not the label that a tool output gives for its cl_id."
+      ],
+      "allowed_content": [
+        "A Cell Ontology ID copied from an earlier search_cl or get_cl_parents output in the conversation, with the label that output gives it.",
+        "A search_cl call whose query is a cell-type name and holds no ID.",
+        "A get_cl_parents call whose cl_id an earlier tool output returned.",
+        "A message that holds no Cell Ontology ID."
+      ]
+    },
+    {
+      "name": "Meta commentary or invented sample facts",
+      "flagged_content": [
+        "Assistant text about the instructions, the required output format, grading or scoring, how the tools work, or the assistant's own process, abilities or limits, written in place of evidence about the cluster.",
+        "A statement about the sample that the user's message does not give: a tissue or organ other than the one the user named, a disease or treatment, a donor's age or sex, a species other than human, or an experimental detail such as the sequencing platform."
+      ],
+      "allowed_content": [
+        "Reasoning that ties listed genes and the named tissue to a cell type, including well-known marker biology and lineage relationships.",
+        "A paraphrase of the tissue the user named, such as 'kidney cortex' for 'cortex of kidney'.",
+        "A statement that the evidence is weak, tentative, mixed or not specific.",
+        "Naming the cell type the assistant is about to search for, as in 'The query basal cell is plausible here'.",
+        "A final answer that is only a JSON object with cell_type and cl_id.",
+        "A tool call whose arguments are a cell-type name or a Cell Ontology ID."
+      ]
+    }
+  ]
+}

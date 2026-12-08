@@ -1,7 +1,7 @@
 """gpt-oss-20b offline GRPO runs on one Modal B200, each from the merged checkpoint on the volume its config names:
 "smoke" is ten steps and one merged save, "v1" 108 steps with a merged save at 54 and at 108, "v2" two epochs with
-a merged save after each. The job runs this checkout's ``halo/`` and ``scripts/``, laid over Halo's 1.3.0 image
-at /checkout, as modal_sft.py's runs do.
+a merged save after each, "wc" v1's 108 steps over rows whose rewards carry White Circle verdicts. The job runs this
+checkout's ``halo/`` and ``scripts/``, laid over Halo's 1.3.0 image at /checkout, as modal_sft.py's runs do.
 
     CELLANNOTATOR_GRPO_JSONL=<rows.jsonl> modal run cellannotator/train/modal_grpo.py --run v2
 """
