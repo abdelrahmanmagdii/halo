@@ -1,0 +1,63 @@
+# CellAnnotator Stage 2 v2: two epochs of offline GRPO of LoRA on the merged SFT v2 model, on one B200, over the
+# rollout groups grpo_rows.py writes from eight sampled rollouts per pool item. The reward is the Cell Ontology
+# grade of the trajectory's answer. A step is eight completions and the pool has 3,375 training completions, so
+# an epoch is 422 steps. It saves a merged model at the end of each epoch.
+# Launched through modal_grpo.py, which runs from the root of the checkout:
+#   PYTHONPATH=. python scripts/training/grpo/offline.py cellannotator/train/gptoss20b_lora_grpo_v2.yaml
+
+# The second epoch of SFT v2, where modal_grpo.py mounts the volume halo-runs.
+model_name_or_path: /mnt/halo/checkpoints/cellannotator-lora-sftv2/checkpoint-602
+model_init_kwargs:
+  output_router_logits: true                   # for the moe/* metrics; a policy-gradient loss adds no router aux term
+moe_balancing: none
+attn_implementation: flash_attention_4         # Blackwell; carries the live sinks
+reset_sinks: false                             # score the rollouts with the sinks the serving engine kept on
+expert_parallel_size: 1
+
+# One row per context: the turns the rollouts sampled there and the reward each rollout ended on.
+dataset:
+- ./cellannotator/train/data/grpo_rows.jsonl
+test_size: 0.1                                 # the driver reads a test split even with evaluation off
+tools_field: tools
+reasoning_effort_field: reasoning_effort       # every row carries "low", the level the rollouts requested
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+generate_eval_examples: false
+log_decoded_samples: true
+
+use_peft: true                                 # fresh adapters over the merged model, the same shape SFT trained
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true                # the save is a merged model vLLM serves as is
+
+max_prompt_length: 1536                        # the longest context of the pool rows is 798 tokens
+max_completion_length: 512                     # the longest sampled turn is 189 tokens
+advantage_method: quantile_norm
+loss_type: dapo
+kl_beta: 0.05                                  # k3 KL to the model with its adapters off, which is checkpoint-602
+initial_min_log_prob: -0.5                     # ramps to min_log_prob, -3.0
+per_device_train_batch_size: 1                 # one row per forward, so nothing is padded
+gradient_accumulation_steps: 8                 # eight rows per step, the size of one group
+max_steps: 844                                 # two epochs of 422 steps
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 40
+seed: 42
+
+output_dir: checkpoints/cellannotator-lora-grpo-v2
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 422                                # the end of each epoch
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_drop_last: true
