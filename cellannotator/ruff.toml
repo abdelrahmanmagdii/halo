@@ -1,0 +1,19 @@
+# Halo's ruff settings for cellannotator/, less the eight files that built and score the frozen eval set. They stay
+# byte for byte as measured: the items they build are checked against eval/data by datagen/rebuild_check.py.
+extend = "../pyproject.toml"
+extend-exclude = [
+    "datagen/build_items_v3.py",
+    "datagen/census_markers_v3.py",
+    "datagen/make_label_normalization.py",
+    "eval/baselines.py",
+    "eval/grading.py",
+    "eval/ontology.py",
+    "eval/run_eval.py",
+    "eval/tests/test_eval.py",
+]
+
+[lint.extend-per-file-ignores]
+# Halo's own rules for tests, which the root's "tests/**" does not reach from here.
+"**/tests/**" = ["E402", "T20", "E741", "B007", "B023", "SIM117"]
+# The data generation steps are command-line tools: their printed progress is the interface.
+"datagen/*.py" = ["T20"]

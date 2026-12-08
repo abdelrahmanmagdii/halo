@@ -4,8 +4,14 @@ the parse check go to the halo-runs volume under eval/<name>/<items>-<count>/see
 
     modal run cellannotator/eval/modal_serve_eval.py --checkpoint checkpoints/<run>/checkpoint-<N> \
         [--items dev|eval] [--num-examples 20] [--seeds 0,1,2] [--require analysis+call,final] \
-        [--temperature 0.8] [--item-ids <JSON list of item ids> --out-name <directory under eval/>] \
-        [--items-file <items JSONL on the volume> --out-name <directory under eval/>]
+        [--temperature 0.8] [--reasoning-effort medium --out-name <directory under eval/>] \
+        [--item-ids <JSON list of item ids> --out-name <directory under eval/>] \
+        [--items-file <items JSONL on the volume> --out-name <directory under eval/>] \
+        [--capability [--seeds ""] [--capability-baseline <Hub id> [--baseline-startup-seconds 350]]]
+
+--capability also asks the served model the prompts of capability_suite.py, into <output directory>/capability;
+with --seeds "" that is all the run does. --capability-baseline then serves a second model in the same container
+and saves its answers to <output directory>/capability-baseline.
 """
 
 import json
@@ -61,11 +67,11 @@ if modal.is_local():
 volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 
 
-def start_server(model: str, name: str) -> subprocess.Popen:
-    """A running ``vllm serve`` that has answered /health. Raises if it exits or stays silent past the limit."""
+def start_server(model: str, name: str, limit: int = STARTUP_SECONDS) -> subprocess.Popen:
+    """A running ``vllm serve`` that has answered /health. Raises if it exits or stays silent past ``limit`` s."""
     command = ["vllm", "serve", model, f"--served-model-name={name}", f"--port={PORT}", *SERVE_FLAGS]
     server = subprocess.Popen(command)
-    deadline = time.monotonic() + STARTUP_SECONDS
+    deadline = time.monotonic() + limit
     while time.monotonic() < deadline:
         if server.poll() is not None:
             raise RuntimeError(f"vllm serve exited with code {server.returncode} before it answered /health")
@@ -75,7 +81,31 @@ def start_server(model: str, name: str) -> subprocess.Popen:
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             time.sleep(5)
     server.kill()
-    raise RuntimeError(f"vllm serve did not answer /health within {STARTUP_SECONDS} s")
+    raise RuntimeError(f"vllm serve did not answer /health within {limit} s")
+
+
+def stop_server(server: subprocess.Popen) -> None:
+    server.terminate()
+    try:
+        server.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        server.kill()
+
+
+def collect_capability(name: str, out_dir: Path, environment: dict) -> dict:
+    """Saves to ``out_dir`` the answers of the model served as ``name`` to capability_suite.py. Returns the exit
+    code, the directory and the seconds it took."""
+    started = time.monotonic()
+    command = [
+        sys.executable,
+        f"{CHECKOUT}/cellannotator/eval/capability_suite.py",
+        "collect",
+        f"--base_url=http://localhost:{PORT}/v1",
+        f"--model={name}",
+        f"--out_dir={out_dir}",
+    ]
+    exit_code = subprocess.run(command, env=environment, check=False).returncode
+    return {"exit_code": exit_code, "out_dir": str(out_dir), "seconds": round(time.monotonic() - started)}
 
 
 def read_json(path: Path):
@@ -93,7 +123,8 @@ def save_item_subset(source: Path, item_ids: list[str], target: Path) -> None:
     target.write_text("".join(by_id[item_id] + "\n" for item_id in item_ids), encoding="utf-8")
 
 
-@app.function(image=image, gpu="H100", volumes={SCRATCH: volume}, timeout=TIMEOUT_SECONDS)
+# The Function runs once per app, so a container left idle after it returns would only add to the bill.
+@app.function(image=image, gpu="H100", volumes={SCRATCH: volume}, timeout=TIMEOUT_SECONDS, scaledown_window=2)
 def serve_and_eval(
     checkpoint: str,
     items: str = "dev",
@@ -106,12 +137,19 @@ def serve_and_eval(
     item_ids: list[str] | None = None,
     out_name: str = "",
     items_file: str = "",
+    reasoning_effort: str = "low",
+    capability: bool = False,
+    capability_baseline: str = "",
+    baseline_startup_seconds: int = STARTUP_SECONDS,
 ) -> dict:
     """Serve ``checkpoint`` (a directory on the volume, or a Hub id) and run the eval once per seed. Returns each
     run's exit code, result and parse check; ``num_examples`` 0 scores every item. ``item_ids`` scores those items
     of the file instead, in that order, from a copy saved beside the outputs under eval/``out_name``.
     ``items_file`` names an items file on the volume that replaces ``items`` and is scored whole. Raises if the
-    volume does not hold it."""
+    volume does not hold it. ``reasoning_effort`` is the level every request asks for. ``capability`` collects the
+    answers to capability_suite.py from the same server after the seeds; an empty ``seeds`` runs no eval.
+    ``capability_baseline`` names a model served afterwards for the same prompts; the run raises if its server is
+    not up within ``baseline_startup_seconds``, with the checkpoint's outputs already saved."""
     on_volume = Path(SCRATCH) / checkpoint
     model = str(on_volume) if on_volume.is_dir() else checkpoint
     name = "-".join(Path(checkpoint).parts[-2:])
@@ -128,9 +166,11 @@ def serve_and_eval(
     started = time.monotonic()
     server = start_server(model, name)
     ready_seconds = round(time.monotonic() - started)
-    runs = []
+    runs, suites = [], {}
+    # The eval is standard library only; without the image's PYTHONPATH it does not load the engine.
+    environment = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
     try:
-        for seed in seeds.split(","):
+        for seed in filter(None, seeds.split(",")):
             out_dir = out_root / f"seed{seed}"
             command = [
                 sys.executable,
@@ -142,13 +182,12 @@ def serve_and_eval(
                 f"--items={items_path}",
                 f"--seed={seed}",
                 f"--temperature={temperature}",
+                f"--reasoning_effort={reasoning_effort}",
                 f"--max_workers={max_workers}",
                 f"--out_dir={out_dir}",
             ]
             if num_examples:
                 command.append(f"--num_examples={num_examples}")
-            # The eval is standard library only; without the image's PYTHONPATH it does not load the engine.
-            environment = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
             exit_code = subprocess.run(command, env=environment, check=False).returncode
             runs.append(
                 {
@@ -159,15 +198,23 @@ def serve_and_eval(
                     "parse_check": read_json(out_dir / "parse_check.json"),
                 }
             )
+        if capability:
+            suites["checkpoint"] = collect_capability(name, out_root / "capability", environment)
     finally:
-        server.terminate()
-        try:
-            server.wait(timeout=60)
-        except subprocess.TimeoutExpired:
-            server.kill()
+        stop_server(server)
         volume.commit()
-    seconds = {"server_ready": ready_seconds, "total": round(time.monotonic() - started)}
-    return {"model": model, "served_name": name, "seconds": seconds, "runs": runs}
+    seconds = {"server_ready": ready_seconds, "checkpoint_done": round(time.monotonic() - started)}
+    if capability_baseline:
+        baseline_name = "-".join(Path(capability_baseline).parts[-2:])
+        server = start_server(capability_baseline, baseline_name, baseline_startup_seconds)
+        seconds["baseline_ready"] = round(time.monotonic() - started)
+        try:
+            suites["baseline"] = collect_capability(baseline_name, out_root / "capability-baseline", environment)
+        finally:
+            stop_server(server)
+            volume.commit()
+    seconds["total"] = round(time.monotonic() - started)
+    return {"model": model, "served_name": name, "seconds": seconds, "runs": runs, "capability": suites}
 
 
 @app.local_entrypoint()
@@ -183,13 +230,21 @@ def main(
     item_ids: str = "",
     out_name: str = "",
     items_file: str = "",
+    reasoning_effort: str = "low",
+    capability: bool = False,
+    capability_baseline: str = "",
+    baseline_startup_seconds: int = STARTUP_SECONDS,
 ) -> None:
+    if not seeds and not capability:
+        raise SystemExit("--seeds is empty and --capability is not set, so the run would do nothing")
+    if capability_baseline and not capability:
+        raise SystemExit("--capability-baseline compares against the checkpoint's answers, so it needs --capability")
     if items not in ITEM_FILES:
         raise SystemExit(f"--items must be one of {sorted(ITEM_FILES)}, got {items!r}")
-    if (item_ids or items_file) and not out_name:
+    if (item_ids or items_file or reasoning_effort != "low") and not out_name:
         raise SystemExit(
-            "--item-ids and --items-file need --out-name: the default output directory is named after --items "
-            "and --num-examples"
+            "--item-ids, --items-file and a --reasoning-effort other than low need --out-name: the default output "
+            "directory is named after --items and --num-examples"
         )
     ids = json.loads(Path(item_ids).read_text(encoding="utf-8")) if item_ids else None
     outcome = serve_and_eval.remote(
@@ -204,9 +259,13 @@ def main(
         ids,
         out_name,
         items_file,
+        reasoning_effort,
+        capability,
+        capability_baseline,
+        baseline_startup_seconds,
     )
     for run in outcome["runs"]:
         run["result"] = run["result"] and {k: run["result"][k] for k in ("complete", "n_items", "metrics", "tokens")}
     sys.stdout.write(json.dumps(outcome, indent=1) + "\n")
-    if any(run["exit_code"] for run in outcome["runs"]):
+    if any(run["exit_code"] for run in [*outcome["runs"], *outcome["capability"].values()]):
         raise SystemExit(1)
