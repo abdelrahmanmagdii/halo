@@ -27,7 +27,7 @@ Weighted Cell Ontology accuracy on Frozen-300 (exact id 1.0, one-hop parent 0.5)
 **29.56% for the base model, 46.16% for the fine-tune** (42.88% exact ids). Both are served by vLLM 0.32.0 in Halo's
 vLLM server image on one H100 with the same flags, chat template and tools, temperature 0, `reasoning_effort` low; the
 300 items come from 46 Census collections no training row uses. Paired over items, the gap is +16.61 points (95%
-collection-bootstrap CI [+11.16, +22.16]). The fine-tune's numbers are rounded down and the baselines' up.
+collection-bootstrap CI [+11.16, +22.16]). Every number is rounded against the fine-tune.
 
 | Point | Baseline | Fine-tune |
 |---|---|---|
@@ -37,7 +37,8 @@ collection-bootstrap CI [+11.16, +22.16]). The fine-tune's numbers are rounded d
 | labels seen / unseen in training (238 / 62 items), weighted % (base model) | 33.06 / 16.13 | 55.53 / 10.21 |
 | **marker-overlap kNN, no model, weighted %**: +2.16 [-2.24, +6.89], includes 0 | 44.0 | 46.16 |
 | **marker-overlap kNN, no model, exact id %**: +5.22 [+0.68, +10.06] | 37.67 | 42.88 |
-| items flagged by 3 White Circle grounding policies, seed 0, % (base model; 104 vs 3 items, p = 2.05e-29) | 34.66 | 1.0 |
+| items flagged by 3 White Circle grounding policies in any turn, seed 0, % (base model; 104 vs 3 items, p = 2.05e-29) | 34.66 | 1.0 |
+| generated tokens / tool calls per item, mean of 3 seeds (base model; lower is better) | 223.37 / 1.14 | 127.91 / 1.0 |
 | GSM8K-100 / MMLU college_biology-100, effort low, % (base model) | 93.0 / 90.0 | 95.0 / 92.0 |
 
 ## How to reproduce
@@ -72,8 +73,11 @@ CELLxGENE Census 2025-11-08 (237 human datasets); Cell Ontology release 2026-11-
 On the 62 items whose label no training row answers, the fine-tune scores 10.21% weighted against the base model's
 16.13%: it learned the labels it was trained on. Its weighted lead over the marker-overlap kNN is within noise (the CI
 spans 0); only its exact-id lead excludes 0. It makes one `search_cl` call per item and never backs off to a parent
-term. Of White Circle's 3 flags on it, 2 are real and 1 is a false positive. Frozen-300 was measured only at
-`reasoning_effort` low, and the 28-prompt capability suite was not rerun on this checkpoint.
+term. White Circle scored every turn of seed 0, reasoning included: 95 of the base model's 104 flagged items were flagged only in
+reasoning written before its search, and the base model's final id came from a tool in 297 of its 298 valid answers.
+Of the fine-tune's 3 flags, 2 are real and 1 is a false positive. Frozen-300 was measured only at
+`reasoning_effort` low. On a 28-prompt general suite it passes 25, against the base model's 27 in a Dec 7 run:
+its 3 code answers are correct but start with a stray `code` token, which the base model also emits on 1 of 3.
 
 ## Acknowledgment
 

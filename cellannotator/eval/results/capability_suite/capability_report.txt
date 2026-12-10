@@ -1,0 +1,12 @@
+| model | passed | reasoning (of 6) | math (of 6) | instruction (of 6) | json (of 3) | code (of 3) | tools (of 4) | empty | cut_off | residue | cell_ontology_text | stray_calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ckpt-54 | 25 of 28 | 6 | 6 | 6 | 3 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| grpo-wc-108 | 28 of 28 | 6 | 6 | 6 | 3 | 3 | 4 | 0 | 0 | 0 | 0 | 0 |
+| base-gpt-oss-20b | 27 of 28 | 6 | 6 | 6 | 3 | 2 | 4 | 0 | 0 | 0 | 0 | 0 |
+ckpt-54 failed palindrome: 'codedef is_palindrome(s: str) -> bool:\n    """Return True if s is a palindrome, False otherwise."""\n    # Normalize the string: keep only alphanumeric character'
+ckpt-54 failed fibonacci: 'codedef fib(n: int) -> int:\n    """Return the n-th Fibonacci number (fib(0)=0, fib(1)=1)."""\n    if n < 0:\n        raise ValueError("n must be non-negative")\n  '
+ckpt-54 failed vowels: 'codedef count_vowels(s):\n    """Return the number of vowels in the string s."""\n    vowels = set("aeiouAEIOU")\n    return sum(1 for char in s if char in vowels)'
+base-gpt-oss-20b failed palindrome: 'codedef is_palindrome(s: str) -> bool:\n    """Return True if s is a palindrome, False otherwise."""\n    return s == s[::-1]'
+models differ on palindrome: {'ckpt-54': False, 'grpo-wc-108': True, 'base-gpt-oss-20b': False}
+models differ on fibonacci: {'ckpt-54': False, 'grpo-wc-108': True, 'base-gpt-oss-20b': True}
+models differ on vowels: {'ckpt-54': False, 'grpo-wc-108': True, 'base-gpt-oss-20b': True}

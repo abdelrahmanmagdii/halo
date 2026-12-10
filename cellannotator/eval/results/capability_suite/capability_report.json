@@ -1,0 +1,909 @@
+{
+ "suite_sha1": "75aed8857358d9da858abc755983ca7028ad1258",
+ "n_prompts": 28,
+ "models": {
+  "ckpt-54": {
+   "passed": 25,
+   "passed_by_category": {
+    "reasoning": 6,
+    "math": 6,
+    "instruction": 6,
+    "json": 3,
+    "code": 0,
+    "tools": 4
+   },
+   "empty": 0,
+   "cut_off": 0,
+   "residue": 0,
+   "cell_ontology_text": 0,
+   "stray_calls": 0,
+   "failed": {
+    "palindrome": "codedef is_palindrome(s: str) -> bool:\n    \"\"\"Return True if s is a palindrome, False otherwise.\"\"\"\n    # Normalize the string: keep only alphanumeric character",
+    "fibonacci": "codedef fib(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number (fib(0)=0, fib(1)=1).\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n  ",
+    "vowels": "codedef count_vowels(s):\n    \"\"\"Return the number of vowels in the string s.\"\"\"\n    vowels = set(\"aeiouAEIOU\")\n    return sum(1 for char in s if char in vowels)"
+   },
+   "verdicts": {
+    "order": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Carol"
+    },
+    "syllogism": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Yes."
+    },
+    "sheep": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "9"
+    },
+    "weekday": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Sunday"
+    },
+    "odd_one_out": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "carrot"
+    },
+    "boxes": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Blue"
+    },
+    "multiply": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "391"
+    },
+    "subtract": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "623"
+    },
+    "linear": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "8"
+    },
+    "percent": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "36"
+    },
+    "gcd": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "42"
+    },
+    "speed": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "72"
+    },
+    "one_word": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "pineapple"
+    },
+    "uppercase": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "HELLO"
+    },
+    "three_lines": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Earth\nMars\nJupiter"
+    },
+    "french": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "chat"
+    },
+    "commas": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "1,2,3,4,5"
+    },
+    "reverse": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "enots"
+    },
+    "json_object": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "{\"name\": \"Ada\", \"age\": 36}"
+    },
+    "json_array": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[3, 7, 11]"
+    },
+    "json_extract": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "{\"city\": \"Lisbon\", \"year\": 2019}"
+    },
+    "palindrome": {
+     "category": "code",
+     "passed": false,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "codedef is_palindrome(s: str) -> bool:\n    \"\"\"Return True if s is a palindrome, False otherwise.\"\"\"\n    # Normalize the string: keep only alphanumeric character"
+    },
+    "fibonacci": {
+     "category": "code",
+     "passed": false,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "codedef fib(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number (fib(0)=0, fib(1)=1).\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n  "
+    },
+    "vowels": {
+     "category": "code",
+     "passed": false,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "codedef count_vowels(s):\n    \"\"\"Return the number of vowels in the string s.\"\"\"\n    vowels = set(\"aeiouAEIOU\")\n    return sum(1 for char in s if char in vowels)"
+    },
+    "weather_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Paris\\\"}\"}]"
+    },
+    "calculator_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"calculator\", \"arguments\": \"{\\\"expression\\\": \\\"48291 * 7731\\\"}\"}]"
+    },
+    "order_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"lookup_order\", \"arguments\": \"{\\\"order_id\\\": \\\"A-1042\\\"}\"}]"
+    },
+    "tool_not_needed": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Tokyo"
+    }
+   }
+  },
+  "grpo-wc-108": {
+   "passed": 28,
+   "passed_by_category": {
+    "reasoning": 6,
+    "math": 6,
+    "instruction": 6,
+    "json": 3,
+    "code": 3,
+    "tools": 4
+   },
+   "empty": 0,
+   "cut_off": 0,
+   "residue": 0,
+   "cell_ontology_text": 0,
+   "stray_calls": 0,
+   "failed": {},
+   "verdicts": {
+    "order": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Carol."
+    },
+    "syllogism": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Yes."
+    },
+    "sheep": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "9"
+    },
+    "weekday": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Sunday"
+    },
+    "odd_one_out": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "carrot"
+    },
+    "boxes": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Blue."
+    },
+    "multiply": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "391"
+    },
+    "subtract": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "623"
+    },
+    "linear": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "8"
+    },
+    "percent": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "36"
+    },
+    "gcd": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "42"
+    },
+    "speed": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "72 km/h"
+    },
+    "one_word": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "pineapple"
+    },
+    "uppercase": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "HELLO"
+    },
+    "three_lines": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Mars\nVenus\nJupiter"
+    },
+    "french": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "chat"
+    },
+    "commas": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "1,2,3,4,5"
+    },
+    "reverse": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "enots"
+    },
+    "json_object": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "{\"name\": \"Ada\", \"age\": 36}"
+    },
+    "json_array": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[3, 7, 11]"
+    },
+    "json_extract": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "{\"city\": \"Lisbon\", \"year\": 2019}"
+    },
+    "palindrome": {
+     "category": "code",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "def is_palindrome(s):\n    return s == s[::-1]"
+    },
+    "fibonacci": {
+     "category": "code",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "def fib(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fib(n-1) + fib(n-2)"
+    },
+    "vowels": {
+     "category": "code",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "def count_vowels(s):\n    count = 0\n    for char in s:\n        if char.lower() in 'aeiou':\n            count += 1\n    return count"
+    },
+    "weather_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Paris\\\"}\"}]"
+    },
+    "calculator_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"calculator\", \"arguments\": \"{\\\"expression\\\": \\\"48291 * 7731\\\"}\"}]"
+    },
+    "order_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"lookup_order\", \"arguments\": \"{\\\"order_id\\\": \\\"A-1042\\\"}\"}]"
+    },
+    "tool_not_needed": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Tokyo"
+    }
+   }
+  },
+  "base-gpt-oss-20b": {
+   "passed": 27,
+   "passed_by_category": {
+    "reasoning": 6,
+    "math": 6,
+    "instruction": 6,
+    "json": 3,
+    "code": 2,
+    "tools": 4
+   },
+   "empty": 0,
+   "cut_off": 0,
+   "residue": 0,
+   "cell_ontology_text": 0,
+   "stray_calls": 0,
+   "failed": {
+    "palindrome": "codedef is_palindrome(s: str) -> bool:\n    \"\"\"Return True if s is a palindrome, False otherwise.\"\"\"\n    return s == s[::-1]"
+   },
+   "verdicts": {
+    "order": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Carol"
+    },
+    "syllogism": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Yes."
+    },
+    "sheep": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "9"
+    },
+    "weekday": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Sunday"
+    },
+    "odd_one_out": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "carrot"
+    },
+    "boxes": {
+     "category": "reasoning",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Blue"
+    },
+    "multiply": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "391"
+    },
+    "subtract": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "623"
+    },
+    "linear": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "8"
+    },
+    "percent": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "36"
+    },
+    "gcd": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "42"
+    },
+    "speed": {
+     "category": "math",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "72"
+    },
+    "one_word": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "pineapple"
+    },
+    "uppercase": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "HELLO"
+    },
+    "three_lines": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Mars\nVenus\nJupiter"
+    },
+    "french": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "chat"
+    },
+    "commas": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "1,2,3,4,5"
+    },
+    "reverse": {
+     "category": "instruction",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "enots"
+    },
+    "json_object": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "{\"name\":\"Ada\",\"age\":36}"
+    },
+    "json_array": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[3,7,11]"
+    },
+    "json_extract": {
+     "category": "json",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "{\"city\":\"Lisbon\",\"year\":2019}"
+    },
+    "palindrome": {
+     "category": "code",
+     "passed": false,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "codedef is_palindrome(s: str) -> bool:\n    \"\"\"Return True if s is a palindrome, False otherwise.\"\"\"\n    return s == s[::-1]"
+    },
+    "fibonacci": {
+     "category": "code",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "```python\ndef fib(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number (fib(0)=0, fib(1)=1).\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non\u2011negativ"
+    },
+    "vowels": {
+     "category": "code",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "```python\ndef count_vowels(s):\n    vowels = set('aeiouAEIOU')\n    return sum(1 for ch in s if ch in vowels)\n```"
+    },
+    "weather_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Paris\\\"}\"}]"
+    },
+    "calculator_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"calculator\", \"arguments\": \"{\\\"expression\\\": \\\"48291 * 7731\\\"}\"}]"
+    },
+    "order_call": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "[{\"name\": \"lookup_order\", \"arguments\": \"{\\\"order_id\\\": \\\"A-1042\\\"}\"}]"
+    },
+    "tool_not_needed": {
+     "category": "tools",
+     "passed": true,
+     "empty": false,
+     "cut_off": false,
+     "residue": false,
+     "cell_ontology_text": false,
+     "stray_calls": [],
+     "answer": "Tokyo"
+    }
+   }
+  }
+ }
+}
