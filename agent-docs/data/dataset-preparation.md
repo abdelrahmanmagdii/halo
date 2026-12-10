@@ -77,6 +77,13 @@ Over-length rows are dropped in `chat` and `--is_vlm` mode. `--mode text` instea
 truncates each document to `--max_length` (reserving the last slot for the appended EOS), unless
 `--pack_sequences` is set.
 
+`--mode text` tokenizes 256 documents per map call, and the map itself drops a document that is empty
+or left without a token, so no filter pass follows it. A fast tokenizer on transformers' own call
+encodes each batch in one call to its Rust backend (`encode_batch_fast`, which tracks no offsets). A
+slow tokenizer, the gigatoken proxy and a tokenizer class that defines its own encode are called once
+per document. The baked rows are the same either way, `input_ids` as `int32` and `attention_mask` as
+`int8` (`build_text_batch_processor`, `halo/data/pipeline/text_rows.py`).
+
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered
 assistant turn. The same two causes are caught again after the label bake, where a probe of the first
@@ -265,7 +272,8 @@ A second run to an output exits before the input loads while another bakes it wi
 (the lock sits beside the scratch directory). Bakes of one output from hosts with different caches are not
 serialized.
 
-Each tokenize, filter, label and pack step writes a full copy of the corpus. The tool writes them to a
+Each tokenize, filter, label and pack step writes a full copy of the corpus, and a text bake has no filter
+step. The tool writes them to a
 scratch directory under `HF_DATASETS_CACHE`, removed when the bake ends, so peak disk there is those
 copies, plus the baked dataset for an S3 or Hub output. The directory is named after `--output`, so a rerun to the same
 output first removes the copies a killed bake left there. Completion-only labels are stored at the integer

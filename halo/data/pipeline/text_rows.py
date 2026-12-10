@@ -1,11 +1,14 @@
-"""Text row processors: the per-row chat render and tokenization a coordinated map runs over a text corpus."""
+"""Text row processors: the chat render and tokenization a coordinated map runs over a text corpus, a row at a time
+for conversations and a batch at a time for raw-text documents."""
 
 import functools
 from collections.abc import Callable
 from typing import Any
 
 import numpy as np
-from transformers import PreTrainedTokenizer
+import pyarrow as pa
+from datasets import Features, List, Value
+from transformers import PreTrainedTokenizer, PreTrainedTokenizerFast
 
 from halo.data.chat_render import (
     render_chat_template,
@@ -31,6 +34,14 @@ _TEXT_RENDER_KNOBS = (
     "interleaved_thinking",
     *TEMPLATE_COLUMN_KNOBS,
 )
+
+# A raw-text map's columns, at the widths ``datasets`` gives these two names when it infers them.
+TEXT_DOCUMENT_FEATURES = Features({"input_ids": List(Value("int32")), "attention_mask": List(Value("int8"))})
+_INPUT_IDS_TYPE, _ATTENTION_MASK_TYPE = TEXT_DOCUMENT_FEATURES.arrow_schema.types
+
+# Documents a raw-text map encodes per call: a batch holds every document's encoding at once, and the backend's batch
+# call slows as that grows.
+TEXT_DOCUMENT_BATCH_ROWS = 256
 
 
 def text_render_kwargs(args) -> dict[str, Any]:
@@ -198,31 +209,58 @@ def build_chat_row_processor(
     return process_row
 
 
-def build_text_row_processor(
+def _uses_stock_fast_call(tokenizer: PreTrainedTokenizer) -> bool:
+    """Whether calling ``tokenizer`` is transformers' own fast-tokenizer call, which its Rust backend can stand in
+    for. A slow tokenizer, the gigatoken proxy and a class that defines its own call or encode are not."""
+    return all(
+        getattr(type(tokenizer), name, None) is getattr(PreTrainedTokenizerFast, name)
+        for name in ("__call__", "_encode_plus")
+    )
+
+
+def _encode_documents(tokenizer: PreTrainedTokenizer, texts: list[str]) -> list[list[int]]:
+    """Each text's ids as ``tokenizer(text, add_special_tokens=False, truncation=False)`` returns them. transformers'
+    own fast tokenizer encodes the batch in one backend call that tracks no offsets; any other encodes text by text."""
+    if not _uses_stock_fast_call(tokenizer):
+        return [tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"] for text in texts]
+    backend = tokenizer.backend_tokenizer
+    # The state the stock call sets before it encodes: a backend another call left truncating or padding would cut or
+    # pad these rows.
+    backend.no_truncation()
+    backend.no_padding()
+    backend.encode_special_tokens = tokenizer.split_special_tokens
+    return [encoding.ids for encoding in backend.encode_batch_fast(texts, add_special_tokens=False)]
+
+
+def build_text_batch_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
     text_field: str = "text",
     append_eos: bool = True,
     truncate: bool = True,
-) -> Callable[[dict[str, Any]], dict[str, Any]]:
-    """Row map for raw-text (pretraining) documents: a trailing EOS per document so packing keeps boundaries, the typed
-    rejection row for empty text. ``truncate=False`` when packing leaves the overflow to the strategy (``bfd_split``
-    keeps it, ``bfd`` drops it)."""
+) -> Callable[[dict[str, list]], pa.Table]:
+    """Batched map for raw-text (pretraining) documents, typed as :data:`TEXT_DOCUMENT_FEATURES`: a trailing EOS per
+    document so packing keeps boundaries. ``truncate=False`` when packing leaves the overflow to the strategy
+    (``bfd_split`` keeps it, ``bfd`` drops it). A document that is empty, not text or left without a token is dropped
+    here: the map returns the rows to keep, fewer than it read, and no rejection row."""
     eos_id = tokenizer.eos_token_id
+    add_eos = append_eos and eos_id is not None
+    # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
+    cap = max_length - 1 if add_eos else max_length
 
-    def process_row(row: dict[str, Any]) -> dict[str, Any]:
-        text = row.get(text_field)
-        if not isinstance(text, str) or not text:
-            return build_rejection_row()
-        ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
-        add_eos = append_eos and eos_id is not None
-        # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
-        if truncate:
-            cap = max_length - 1 if add_eos else max_length
-            if len(ids) > cap:
+    def process_batch(batch: dict[str, list]) -> pa.Table:
+        texts = [text for text in batch.get(text_field, ()) if isinstance(text, str) and text]
+        rows = []
+        for ids in _encode_documents(tokenizer, texts):
+            if truncate and len(ids) > cap:
                 ids = ids[:cap]
-        if add_eos:
-            ids = ids + [eos_id]
-        return {"input_ids": ids, "attention_mask": [1] * len(ids)}
+            if add_eos:
+                ids = ids + [eos_id]
+            if len(ids):
+                rows.append(ids)
+        input_ids = pa.array(rows, type=_INPUT_IDS_TYPE)
+        ones = pa.repeat(pa.scalar(1, type=_ATTENTION_MASK_TYPE.value_type), len(input_ids.values))
+        attention_mask = pa.ListArray.from_arrays(input_ids.offsets, ones)
+        return pa.table({"input_ids": input_ids, "attention_mask": attention_mask})
 
-    return process_row
+    return process_batch
