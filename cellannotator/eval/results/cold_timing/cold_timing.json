@@ -1,0 +1,48 @@
+{
+ "command": "python3 cellannotator/eval/score_model.py --model abdelrahmanmagdii/cellannotator-gpt-oss-20b-halo --seeds 0,1,2",
+ "cwd": "/root/checkout",
+ "started_at": "2026-12-10T04:22:01Z",
+ "wall_clock_seconds": 528.5,
+ "exit_code": 0,
+ "hf_cache_bytes_before": 0,
+ "hf_cache_bytes_after": 125573496694,
+ "hf_hub_offline": null,
+ "summary": {
+  "metric": "weighted_accuracy",
+  "model": "abdelrahmanmagdii/cellannotator-gpt-oss-20b-halo",
+  "items": "eval_items.jsonl",
+  "seeds": {
+   "0": {
+    "exit_code": 0,
+    "complete": true,
+    "n_items": 300,
+    "n_errored": 0,
+    "weighted": 0.46166666666666667,
+    "exact": 0.4266666666666667,
+    "invalid_or_none": 0.0
+   },
+   "1": {
+    "exit_code": 0,
+    "complete": true,
+    "n_items": 300,
+    "n_errored": 0,
+    "weighted": 0.4533333333333333,
+    "exact": 0.42333333333333334,
+    "invalid_or_none": 0.0
+   },
+   "2": {
+    "exit_code": 0,
+    "complete": true,
+    "n_items": 300,
+    "n_errored": 0,
+    "weighted": 0.4633333333333333,
+    "exact": 0.43,
+    "invalid_or_none": 0.0
+   }
+  },
+  "mean": 0.45944444444444443,
+  "sd": 0.0053575837561072055,
+  "complete": true,
+  "out_dir": "/tmp/cellannotator-eval-azp_0x3f"
+ }
+}

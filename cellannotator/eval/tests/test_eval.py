@@ -271,6 +271,44 @@ def tree(root):
     return {p for p in root.rglob("*") if "__pycache__" not in p.parts}
 
 
+class TestHybridSearch(unittest.TestCase):
+    T_GENES = ["CD3D", "CD3E", "TRAC", "IL7R", "CD2", "LCK", "CD247", "ZAP70", "CD5", "CD6", "CD27", "TCF7", "LEF1",
+               "CCR7", "SELL"]
+
+    @staticmethod
+    def call(name, **args):
+        return {"function": {"name": name, "arguments": json.dumps(args)}}
+
+    def test_name_search_only_without_item_genes(self):
+        self.assertEqual(run_eval.run_tool(self.call("search_cl", query="T cell"))[2], CL.search_cl("T cell"))
+
+    def test_marker_candidates_follow_the_name_matches(self):
+        res = run_eval.run_tool(self.call("search_cl", query="T cell"), item_genes=self.T_GENES)[2]
+        named = CL.search_cl("T cell")
+        self.assertEqual(res[:len(named)], named)
+        extra = res[len(named):]
+        self.assertEqual(len(extra), CL.MARKER_TOP_K)
+        self.assertTrue(all(CL.is_valid(c["cl_id"]) and c["matched"].startswith("markers: ") for c in extra))
+        self.assertEqual(extra, CL.marker_candidates(self.T_GENES))
+
+    def test_unmatched_genes_and_other_tools_are_unchanged(self):
+        self.assertEqual(run_eval.run_tool(self.call("search_cl", query="T cell"), item_genes=["NOT_A_GENE"])[2],
+                         CL.search_cl("T cell"))
+        self.assertEqual(run_eval.run_tool(self.call("get_cl_parents", cl_id=T), item_genes=self.T_GENES)[2],
+                         CL.get_cl_parents(T))
+        res = run_eval.run_tool(self.call("search_cl", query="  "), item_genes=self.T_GENES)[2]
+        self.assertEqual(res, CL.marker_candidates(self.T_GENES))  # an empty query's error gives way to markers
+
+    def test_leave_out_skips_the_collection_and_near_duplicates(self):
+        lab, coll, markers = CL._fine_reference()[0]
+        genes = sorted(markers)
+        self.assertIn((lab, 1.0), [(l, b) for l, _, b in CL._voted_marker_labels(genes)])
+        for l, _, b in CL._voted_marker_labels(genes, leave_out=coll):
+            self.assertLess(b, CL.NEAR_DUPLICATE, l)
+        self.assertFalse(run_eval.parse_args(["--base_url", "http://localhost:1/v1", "--model", "m"])
+                         .leave_out_own_collection)
+
+
 class TestRunEval(unittest.TestCase):
     def setUp(self):
         self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Mock)
@@ -340,8 +378,8 @@ class TestRunEval(unittest.TestCase):
             self.assertNotIn("content", echoed)  # null field dropped
             self.assertEqual(echoed["reasoning_content"], "thinking")
             self.assertEqual(echoed["tool_calls"][0]["function"]["name"], "search_cl")
-            self.assertEqual(tool, {"role": "tool", "tool_call_id": "call_1",
-                                    "content": json.dumps(CL.search_cl("T cell"))[:5000]})
+            hybrid = CL.append_marker_candidates(CL.search_cl("T cell"), self.items[self.row_of(b)]["genes"])
+            self.assertEqual(tool, {"role": "tool", "tool_call_id": "call_1", "content": json.dumps(hybrid)[:5000]})
         for r in reqs:
             b = r["body"]
             n_prev = sum(m["role"] == "assistant" for m in b["messages"])
@@ -354,8 +392,9 @@ class TestRunEval(unittest.TestCase):
         r0 = by[self.items[0]["item_id"]]
         self.assertEqual((r0["pred_id"], r0["pred_name"], r0["gold_id"], r0["turns"], r0["n_tool_calls"]),
                          (T, "T cell", T, 2, 1))
+        hybrid = CL.append_marker_candidates(CL.search_cl("T cell"), self.items[0]["genes"])
         self.assertEqual(r0["trace"], [dict(tool="search_cl", args={"query": "T cell"},
-                                            result=json.dumps(CL.search_cl("T cell"))[:5000])])
+                                            result=json.dumps(hybrid)[:5000])])
         self.assertEqual((r0["tokens"], r0["finish_reasons"], r0["error"]),
                          (dict(prompt=20, completion=10, reasoning=4), ["tool_calls", "stop"], None))
         self.assertTrue(r0["gold_in_tool_results"])

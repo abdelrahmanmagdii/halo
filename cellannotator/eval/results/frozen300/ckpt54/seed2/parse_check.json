@@ -1,0 +1,17 @@
+{
+ "turn_shapes": {
+  "analysis+call": 300,
+  "final": 300
+ },
+ "final_analysis": {
+  "empty": 300
+ },
+ "context_analyses": {
+  "1f1f04d6b263095e": 0,
+  "075bc8d31d363758": 0,
+  "2cb4608c10ee1fa4": 0
+ },
+ "unrecorded_items": 0,
+ "faults": [],
+ "clean": true
+}

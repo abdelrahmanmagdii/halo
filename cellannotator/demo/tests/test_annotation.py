@@ -113,7 +113,7 @@ class TestAnnotation(unittest.TestCase):
         self.assertEqual([(v["cl_id"], v["votes"]) for v in out["vote_breakdown"]], [(CD4, 3), (CD8, 1)])
         self.assertEqual(out["no_valid_answer"], 1)
         self.assertEqual(out["confidence"]["tier"], "yellow")
-        self.assertEqual(out["confidence"]["dev150_tier_items"], 57)
+        self.assertEqual(out["confidence"]["dev150_tier_items"], 50)
         self.assertEqual({r["temperature"] for r in self.model.requests}, {0.7})
         self.assertEqual(len(self.model.requests), 10)
         self.assertTrue(out["genes"]["grounded"])
@@ -121,9 +121,9 @@ class TestAnnotation(unittest.TestCase):
     def test_confidence_tiers_follow_the_dev150_calibration(self):
         self.model = FakeModel([])
         green, red = annotation.confidence(5), annotation.confidence(2)
-        self.assertEqual((green["tier"], green["dev150_credit_at_these_votes"]), ("green", 0.7826))
+        self.assertEqual((green["tier"], green["dev150_credit_at_these_votes"]), ("green", 0.7349))
         self.assertEqual(
-            (red["tier"], red["dev150_credit_at_these_votes"], red["dev150_tier_items"]), ("red", 0.1625, 47)
+            (red["tier"], red["dev150_credit_at_these_votes"], red["dev150_tier_items"]), ("red", 0.0714, 17)
         )
         self.assertEqual(annotation.confidence(0)["tier"], "red")
 

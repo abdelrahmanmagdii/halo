@@ -1,0 +1,63 @@
+# CellAnnotator SFT v4: gptoss20b_lora_sftv2.yaml on v4's rows, two epochs of LoRA on gpt-oss-20b on one B200, from
+# the base weights. The rows are cellannotator/datagen/v4_data.py's: CellAnnotator turns replayed on run_eval's hybrid
+# search_cl (name matches, then marker candidates, each item's own collection left out) and answered with the gold
+# label, plus v3b's general rows with their reasoning. Each epoch ends with an evaluation on the held-out rows and a
+# merged model; the second, checkpoint-1214, starts gptoss20b_lora_grpo_wc_v4.yaml. The base weights were snapshot
+# 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e.
+# Launched through sft_checked.py from the root of the checkout:
+#   PYTHONPATH=. python cellannotator/train/sft_checked.py cellannotator/train/gptoss20b_lora_sftv4.yaml
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16   # bf16 weights; openai/gpt-oss-20b would dequantize MXFP4 at load
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001                  # the hub config ships 0.9, which would dominate the loss
+attn_implementation: flash_attention_4         # Blackwell; carries the live sinks and takes packed rows
+reset_sinks: false                             # train with the sinks the serving engine keeps on
+expert_parallel_size: 1
+
+# One row per assistant turn; each row ends on the turn to learn.
+dataset:
+- ./cellannotator/train/data/sft_train.jsonl
+test_size: 0.02                                # split by row: the held-out rows share items with the trained ones
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort       # "low" on CellAnnotator rows; "low" or "medium" on general rows
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+# The turn marker, not the final-channel one: the analysis segment and the tool call train with the answer.
+assistant_message_template: <|start|>assistant
+train_on_last_assistant_only: true
+log_decoded_samples: true
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true                # each save is a merged model vLLM serves as is
+
+packing: true
+max_length: 8192                               # one packed row per step; Halo merges a larger batch into one row
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: false
+num_train_epochs: 2
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 0.05                             # below 1 it is a share of the run's steps
+seed: 42                                       # the trainer's default, pinned: it fixes the 2% split and the row order
+
+output_dir: checkpoints/cellannotator-lora-sftv4
+eval_strategy: epoch
+save_strategy: epoch
+# No save_total_limit: the run keeps its two saves, and Halo's disk check then asks room for one at a time.
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none

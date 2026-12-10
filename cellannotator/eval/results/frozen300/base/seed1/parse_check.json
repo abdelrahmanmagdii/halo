@@ -1,0 +1,28 @@
+{
+ "turn_shapes": {
+  "analysis+call": 343,
+  "analysis+final": 298
+ },
+ "final_analysis": {
+  "text": 298
+ },
+ "context_analyses": {
+  "1f1f04d6b263095e": 0,
+  "075bc8d31d363758": 0,
+  "2cb4608c10ee1fa4": 0
+ },
+ "unrecorded_items": 0,
+ "faults": [
+  {
+   "kind": "format",
+   "where": "item 5273dca0e0ff1ef1",
+   "text": "no final answer within 8 turns"
+  },
+  {
+   "kind": "format",
+   "where": "item eb6542a87babe63e",
+   "text": "no final answer within 8 turns"
+  }
+ ],
+ "clean": true
+}

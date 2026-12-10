@@ -2,6 +2,12 @@
 marker genes) with a Cell Ontology ID, using the tools search_cl and get_cl_parents, run here on the vendored
 ontology. Python standard library only.
 
+search_cl returns both lexical Cell Ontology matches for the query and, after them, the top-5 marker-overlap
+candidates for the item's genes from the frozen training-split reference (data/knn_reference.jsonl, fine-level
+clusters only; ontology.marker_candidates). The tool description the model sees is unchanged.
+--leave_out_own_collection ranks those candidates without the item's own collection and its near duplicates, as
+training rollouts are built; dev and eval items come from other collections, so it changes nothing there.
+
 Usage: python cellannotator/eval/run_eval.py --base_url http://localhost:8000/v1 --model <served-name> [options]
 The model sees only each item's tissue and genes. Outputs (trajectories.jsonl, result.json) go to --out_dir,
 by default <system temp dir>/cellannotator_eval/<model>/seed<seed>; items already answered there without an
@@ -69,6 +75,8 @@ def parse_args(argv):
     ap.add_argument("--extra_body", type=json.loads, default={}, help="JSON object merged into every request body")
     ap.add_argument("--api_key_env", help="name of the environment variable holding the API key (default: none)")
     ap.add_argument("--allow_remote", action="store_true", help="allow a base_url that is not localhost")
+    ap.add_argument("--leave_out_own_collection", action="store_true",
+                    help="rank search_cl's marker candidates without the item's own collection (training rollouts)")
     ap.add_argument("--out_dir", type=Path)
     a = ap.parse_args(argv)
     if not isinstance(a.extra_body, dict):
@@ -145,8 +153,10 @@ class Client:
         return resp
 
 
-def run_tool(tc):
-    """(name, args, result) for one tool call; unknown tools and bad arguments give an {"error": ...} result."""
+def run_tool(tc, item_genes=None, *, leave_out=None):
+    """(name, args, result) for one tool call; unknown tools and bad arguments give an {"error": ...} result.
+    When item_genes is given, search_cl appends fine-reference marker candidates from ontology's
+    knn_reference.jsonl (ranked without collection leave_out when set)."""
     name, raw = tc["function"].get("name"), tc["function"].get("arguments") or "{}"
     try:
         args = json.loads(raw) if isinstance(raw, str) else raw
@@ -157,9 +167,12 @@ def run_tool(tc):
     if not isinstance(args, dict):
         return name, args, {"error": "arguments must be a JSON object"}
     try:
-        return name, args, TOOLS[name](**args)
+        res = TOOLS[name](**args)
     except Exception as e:
-        return name, args, {"error": f"{type(e).__name__}: {e}"}
+        res = {"error": f"{type(e).__name__}: {e}"}
+    if name == "search_cl" and item_genes is not None:
+        res = CL.append_marker_candidates(res, item_genes, leave_out=leave_out)
+    return name, args, res
 
 
 def parse_final(final):
@@ -182,6 +195,7 @@ def one(client, a, row_index, x, run_key):
     msgs = [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": USER.format(tissue=x["tissue"], genes=", ".join(x["genes"]))}]
     trace, finish, final, err, turns, t0 = [], [], None, None, 0, time.time()
+    leave_out = x.get("collection_id") if getattr(a, "leave_out_own_collection", False) else None
     tokens = dict(prompt=0, completion=0, reasoning=0)
     try:
         for turns in range(1, a.max_turns + 1):
@@ -201,7 +215,7 @@ def one(client, a, row_index, x, run_key):
             msgs.append(m)
             if m.get("tool_calls"):
                 for tc in m["tool_calls"]:
-                    name, args, res = run_tool(tc)
+                    name, args, res = run_tool(tc, item_genes=x["genes"], leave_out=leave_out)
                     content = json.dumps(res)[:TOOL_RESULT_CHARS]
                     trace.append(dict(tool=name, args=args, result=content))
                     msgs.append({"role": "tool", "tool_call_id": tc.get("id"), "content": content})

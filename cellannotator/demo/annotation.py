@@ -1,6 +1,8 @@
 """Annotates one cluster with the served CellAnnotator model through run_eval.py's prompt, tools, vendored ontology
-and request settings. Mode fast is one greedy pass. Mode triage samples five passes at temperature 0.7 and reports
-their plurality answer with a confidence tier calibrated on dev-150. Standard library only.
+and request settings. search_cl is run_eval.py's hybrid: lexical Cell Ontology matches, then the top-5 candidates by
+marker overlap of the first 15 given markers with the frozen training-split reference (ontology.marker_candidates).
+Mode fast is one greedy pass. Mode triage samples five passes at temperature 0.7 and reports their plurality answer
+with a confidence tier calibrated on dev-150. Standard library only.
 """
 
 import json
@@ -36,9 +38,10 @@ CHANNEL_NAMES = re.compile(r"^\s*analysis|assistant\s*$")
 # run_eval.py's request settings for every reported number, and the k=5 vote runs' sampling for triage.
 REQUEST = {"top_p": 1.0, "max_tokens": 4096, "max_turns": 8, "reasoning_effort": "low", "request_timeout": 180.0}
 MODES = {"fast": {"temperature": 0.0, "seeds": (0,)}, "triage": {"temperature": 0.7, "seeds": (0, 1, 2, 3, 4)}}
-# Dev-150 vote runs of grpo-wc/checkpoint-108 (calibration_report.json): by how many of the five samples gave the
-# plurality answer, the items, the credit they earned (exact 1.0, one-hop parent 0.5) and their exact answers.
-DEV150_BY_VOTES = {5: (46, 36.0, 34), 4: (25, 16.0, 16), 3: (32, 15.5, 14), 2: (40, 6.5, 5), 1: (7, 0.0, 0)}
+# Dev-150 vote runs of grpo-wc-v4/checkpoint-54 on hybrid search_cl (calibration_report.json): by how many of the
+# five samples gave the plurality answer, the items, the credit they earned (exact 1.0, one-hop parent 0.5) and their
+# exact answers.
+DEV150_BY_VOTES = {5: (83, 61.0, 57), 4: (21, 11.0, 11), 3: (29, 9.0, 9), 2: (14, 1.0, 1), 1: (3, 0.5, 0)}
 TIERS = {
     "green": ((5,), "The five samples agree."),
     "yellow": ((3, 4), "Most samples agree; check the candidates."),
@@ -95,7 +98,7 @@ def rollout(client: Client, model: str, tissue: str, markers: list[str], seed: i
             reasoning.append(CHANNEL_NAMES.sub("", text).strip())
             if message.get("tool_calls"):
                 for call in message["tool_calls"]:
-                    name, args, result = run_tool(call)
+                    name, args, result = run_tool(call, item_genes=markers[: CL.MARKER_DEPTH])
                     content = json.dumps(result)[:TOOL_RESULT_CHARS]
                     messages.append({"role": "tool", "tool_call_id": call.get("id"), "content": content})
                     calls.append({"tool": name, "args": args, "result": result})

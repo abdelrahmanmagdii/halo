@@ -1,9 +1,10 @@
 """Scores a model on the frozen 300 CellAnnotator items, the submission's eval_command. Serves it with the vLLM of
 Halo's server image under the chat template the fine-tune trained with, runs run_eval.py against that server once
 per seed (greedy, reasoning effort low, as modal_serve_eval.py does) and prints each seed's weighted accuracy and
-their mean. Standard library only: it installs nothing, needs no key and talks only to the local server; vLLM itself
-downloads a model given by Hub id. From the root of a checkout, in public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0
-on one GPU:
+their mean. The model's search_cl tool is run_eval.py's hybrid: lexical Cell Ontology matches followed by the top-5
+marker-overlap candidates from the frozen training-split reference (data/knn_reference.jsonl). Standard library only:
+it installs nothing, needs no key and talks only to the local server; vLLM itself downloads a model given by Hub id.
+From the root of a checkout, in public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 on one GPU:
 
     python3 cellannotator/eval/score_model.py --model <Hub id or model directory> [--seeds 0,1,2]
 
@@ -14,6 +15,7 @@ the system temp directory). Exits 1 unless every seed ran to completion.
 import argparse
 import json
 import os
+import shutil
 import statistics
 import subprocess
 import sys
@@ -25,6 +27,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
+VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
 # The flags of modal_serve_eval.py, which measured every reported number; the parsers are files of the image.
 SERVE_FLAGS = (
     "--dtype=auto",
@@ -40,7 +43,13 @@ STARTUP_SECONDS = 1500
 
 
 def start_server(model: str, name: str, port: int) -> subprocess.Popen:
-    """A running ``vllm serve`` that has answered /health. Raises if it exits or stays silent past the limit."""
+    """A running ``vllm serve`` that has answered /health. Raises if vllm is not on PATH, or if the server exits or
+    stays silent past the limit."""
+    if shutil.which("vllm") is None:
+        raise RuntimeError(
+            f"vllm is not on PATH. Run this command inside {VLLM_IMAGE}, Halo's vLLM server image, on one GPU, from "
+            "the root of the checkout: it serves the model with that image's vLLM 0.32.0 and parsers."
+        )
     server = subprocess.Popen(["vllm", "serve", model, f"--served-model-name={name}", f"--port={port}", *SERVE_FLAGS])
     deadline = time.monotonic() + STARTUP_SECONDS
     while time.monotonic() < deadline:

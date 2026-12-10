@@ -5,6 +5,7 @@ a stand-in `vllm` on PATH that serves a scripted model on 127.0.0.1. Run: python
 import ast
 import json
 import os
+import re
 import socket
 import sys
 import tempfile
@@ -116,6 +117,11 @@ class TestScoreModel(unittest.TestCase):
         self.assertEqual(len(requests), 2 * 3 * 2)
         self.assertEqual({r["model"] for r in requests}, {"org-some-model"})
         self.assertEqual({(r["temperature"], r["reasoning_effort"]) for r in requests}, {(0.0, "low")})
+
+    def test_names_the_server_image_when_vllm_is_not_on_path(self):
+        os.environ["PATH"] = str(self.tmp)
+        with self.assertRaisesRegex(RuntimeError, re.escape(score_model.VLLM_IMAGE)):
+            self.score(self.tmp / "out")
 
     def test_fails_when_a_seed_does_not_complete(self):
         self.install_fake_vllm("fail")

@@ -1,5 +1,6 @@
-# Halo's ruff settings for cellannotator/, less the eight files that built and score the frozen eval set. They stay
-# byte for byte as measured: the items they build are checked against eval/data by datagen/rebuild_check.py.
+# Halo's ruff settings for cellannotator/, less eight files kept in their original layout. Five build and grade the
+# frozen eval set and are unchanged (datagen/rebuild_check.py checks the items they build against eval/data);
+# ontology.py, run_eval.py and test_eval.py add only the hybrid search_cl to the copies the eval was first run with.
 extend = "../pyproject.toml"
 extend-exclude = [
     "datagen/build_items_v3.py",

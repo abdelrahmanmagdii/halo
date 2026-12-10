@@ -1,0 +1,104 @@
+{
+ "complete": true,
+ "n_errored": 0,
+ "errored_item_ids": [],
+ "metrics": {
+  "all": {
+   "n": 300,
+   "n_collections": 46,
+   "exact": 0.2633333333333333,
+   "weighted": 0.29833333333333334,
+   "weighted_ci95": [
+    0.24744027303754265,
+    0.3490566037735849
+   ],
+   "on_lineage": 0.4866666666666667,
+   "wrong_branch": 0.51,
+   "invalid_or_none": 0.0033333333333333335,
+   "counts": {
+    "exact": 79,
+    "parent_1hop": 21,
+    "child_1hop": 20,
+    "ancestor_2plus": 22,
+    "descendant_2plus": 4,
+    "wrong_branch": 153,
+    "invalid_or_none": 1
+   }
+  },
+  "clean": {
+   "n": 150,
+   "n_collections": 39,
+   "exact": 0.2866666666666667,
+   "weighted": 0.32,
+   "weighted_ci95": [
+    0.25206611570247933,
+    0.3869047619047619
+   ],
+   "on_lineage": 0.52,
+   "wrong_branch": 0.48,
+   "invalid_or_none": 0.0,
+   "counts": {
+    "exact": 43,
+    "parent_1hop": 10,
+    "child_1hop": 12,
+    "ancestor_2plus": 12,
+    "descendant_2plus": 1,
+    "wrong_branch": 72,
+    "invalid_or_none": 0
+   }
+  },
+  "noisy": {
+   "n": 150,
+   "n_collections": 42,
+   "exact": 0.24,
+   "weighted": 0.27666666666666667,
+   "weighted_ci95": [
+    0.20408163265306123,
+    0.3482758620689655
+   ],
+   "on_lineage": 0.4533333333333333,
+   "wrong_branch": 0.54,
+   "invalid_or_none": 0.006666666666666667,
+   "counts": {
+    "exact": 36,
+    "parent_1hop": 11,
+    "child_1hop": 8,
+    "ancestor_2plus": 10,
+    "descendant_2plus": 3,
+    "wrong_branch": 81,
+    "invalid_or_none": 1
+   }
+  }
+ },
+ "n_items": 300,
+ "n_hit_turn_limit": 1,
+ "mean_tool_calls": 1.1433333333333333,
+ "tokens": {
+  "prompt": 515445,
+  "completion": 67146,
+  "reasoning": 0
+ },
+ "items_sha1": "1c09b03a26163e318e4eec72741cbc4aac2e0fc8",
+ "ontology_data_version": "cl/releases/2026-11-13/cl-basic.owl",
+ "normalization_sha1": "da88d7b5107f00aea0774211c187fb91ed0aca59",
+ "run_key": "98d9e77d17519e63",
+ "config": {
+  "base_url": "http://localhost:8000/v1",
+  "model": "unsloth-gpt-oss-20b-BF16",
+  "seed": 2,
+  "num_examples": null,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 4096,
+  "max_turns": 8,
+  "max_workers": 8,
+  "request_timeout": 180.0,
+  "reasoning_effort": "low",
+  "extra_body": {},
+  "api_key_env": null,
+  "allow_remote": false,
+  "leave_out_own_collection": false,
+  "items": "/root/cellannotator/eval/data/eval_items.jsonl",
+  "out_dir": "/__modal/volumes/vo-AJMEPz17Xyd5d6MTDiAJUW/promotion_ckpt54/20261210T033722Z/base/frozen300/seed2"
+ }
+}

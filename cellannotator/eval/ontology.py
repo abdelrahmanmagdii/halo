@@ -3,7 +3,13 @@ the two tools the model calls (search_cl, get_cl_parents) and grading.
 
 The tools read the ontology as released. Gold labels and predictions are compared after normalize(), on a
 graph in which every normalized-away term is merged into its target (data/label_normalization.tsv).
+
+search_cl is a hybrid in the eval loop (run_eval.run_tool with the item's genes): its lexical Cell Ontology
+matches (cl-basic.obo names and EXACT synonyms) are followed by marker_candidates(), the MARKER_TOP_K labels with
+the most marker overlap among the MARKER_NEAREST nearest fine-level Census reference clusters of the training
+split (data/knn_reference.jsonl, top MARKER_DEPTH markers each). search_cl alone stays name lookup only.
 """
+import json
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -12,6 +18,11 @@ DATA = Path(__file__).resolve().parent / "data"
 OBO = DATA / "cl-basic.obo"
 NORMALIZATION_TSV = DATA / "label_normalization.tsv"
 NORMALIZATION_COLUMNS = ["from_id", "from_label", "to_id", "to_label", "rule"]
+REFERENCE_JSONL = DATA / "knn_reference.jsonl"
+MARKER_TOP_K = 5  # marker candidates appended to a search_cl result
+MARKER_DEPTH = 15  # top markers per reference cluster, and per demo query
+MARKER_NEAREST = 10  # nearest reference clusters whose labels are voted on
+NEAR_DUPLICATE = 0.8  # the split's near-duplicate Jaccard: a training view skips reference clusters this close
 
 CATS = ["exact", "parent_1hop", "child_1hop", "ancestor_2plus", "descendant_2plus", "wrong_branch", "invalid_or_none"]
 WEIGHT = {"exact": 1.0, "parent_1hop": 0.5}
@@ -241,6 +252,65 @@ def get_cl_parents(cl_id: str):
         return {"error": f"{cl_id!r} is not a valid CL term id"}
     return dict(cl_id=cl_id, label=label(cl_id),
                 parents=[dict(cl_id=p, label=label(p)) for p in sorted(TERMS[cl_id]["parents"]) if is_valid(p)])
+
+
+# ------------------------------------------------------------------ marker candidates
+@lru_cache(maxsize=None)
+def _fine_reference():
+    """(cl_id, collection_id, top MARKER_DEPTH markers) of every fine-level reference cluster, in file order."""
+    with open(REFERENCE_JSONL, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    return tuple((r["cl_id"], r["collection_id"], frozenset(r["markers"][:MARKER_DEPTH])) for r in rows if r["fine"])
+
+
+def _voted_marker_labels(genes, leave_out=None):
+    """(label, clusters it has among the MARKER_NEAREST nearest, its best Jaccard) for every label sharing a gene:
+    those among the nearest by summed Jaccard (ties by first appearance), then the rest by nearest cluster. Clusters
+    are ranked by Jaccard with ``genes``, ties in reference order; with ``leave_out`` (a collection id) that
+    collection's clusters and every cluster at Jaccard NEAR_DUPLICATE or more are skipped."""
+    query = set(genes)
+    ref = _fine_reference()
+    scored = sorted(
+        ((len(query & markers) / len(query | markers), -i) for i, (_, _, markers) in enumerate(ref)), reverse=True
+    )
+    neighbours = [
+        (sim, -negi)
+        for sim, negi in scored
+        if sim > 0 and (leave_out is None or (ref[-negi][1] != leave_out and sim < NEAR_DUPLICATE))
+    ]
+    summed, count, best = {}, {}, {}
+    for sim, i in neighbours[:MARKER_NEAREST]:
+        lab = ref[i][0]
+        summed[lab] = summed.get(lab, 0.0) + sim
+        count[lab] = count.get(lab, 0) + 1
+        best.setdefault(lab, sim)
+    voted = sorted(summed, key=lambda lab: -summed[lab])
+    for sim, i in neighbours[MARKER_NEAREST:]:
+        best.setdefault(ref[i][0], sim)
+    rest = [lab for lab in dict.fromkeys(ref[i][0] for _, i in neighbours) if lab not in summed]
+    return [(lab, count.get(lab, 0), best[lab]) for lab in voted + rest]
+
+
+def marker_candidates(genes, *, leave_out=None):
+    """Top MARKER_TOP_K fine-reference CL candidates ranked by marker Jaccard vote over the MARKER_NEAREST nearest
+    training clusters (excluding ``leave_out`` collection and Jaccard >= NEAR_DUPLICATE when set)."""
+    return [
+        dict(
+            cl_id=lab,
+            label=label(lab),
+            matched=f"markers: {clusters} of the {MARKER_NEAREST} nearest reference clusters, best overlap {best:.2f}",
+            definition=(TERMS[lab].get("def") or "")[:160],
+        )
+        for lab, clusters, best in _voted_marker_labels(genes, leave_out)[:MARKER_TOP_K]
+    ]
+
+
+def append_marker_candidates(named, genes, *, leave_out=None):
+    """Hybrid search_cl result: lexical CL matches (or search_cl's error when there are none) followed by
+    fine-reference marker candidates."""
+    names = named if isinstance(named, list) else []
+    extra = marker_candidates(genes, leave_out=leave_out)
+    return names + extra if names or extra else named
 
 
 # ------------------------------------------------------------------ grading

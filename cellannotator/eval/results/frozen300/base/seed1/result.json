@@ -1,0 +1,104 @@
+{
+ "complete": true,
+ "n_errored": 0,
+ "errored_item_ids": [],
+ "metrics": {
+  "all": {
+   "n": 300,
+   "n_collections": 46,
+   "exact": 0.2633333333333333,
+   "weighted": 0.29833333333333334,
+   "weighted_ci95": [
+    0.24915824915824916,
+    0.3483754512635379
+   ],
+   "on_lineage": 0.5066666666666667,
+   "wrong_branch": 0.4866666666666667,
+   "invalid_or_none": 0.006666666666666667,
+   "counts": {
+    "exact": 79,
+    "parent_1hop": 21,
+    "child_1hop": 19,
+    "ancestor_2plus": 28,
+    "descendant_2plus": 5,
+    "wrong_branch": 146,
+    "invalid_or_none": 2
+   }
+  },
+  "clean": {
+   "n": 150,
+   "n_collections": 39,
+   "exact": 0.25333333333333335,
+   "weighted": 0.2833333333333333,
+   "weighted_ci95": [
+    0.21559633027522937,
+    0.35714285714285715
+   ],
+   "on_lineage": 0.5,
+   "wrong_branch": 0.49333333333333335,
+   "invalid_or_none": 0.006666666666666667,
+   "counts": {
+    "exact": 38,
+    "parent_1hop": 9,
+    "child_1hop": 11,
+    "ancestor_2plus": 15,
+    "descendant_2plus": 2,
+    "wrong_branch": 74,
+    "invalid_or_none": 1
+   }
+  },
+  "noisy": {
+   "n": 150,
+   "n_collections": 42,
+   "exact": 0.2733333333333333,
+   "weighted": 0.31333333333333335,
+   "weighted_ci95": [
+    0.2391304347826087,
+    0.3880597014925373
+   ],
+   "on_lineage": 0.5133333333333333,
+   "wrong_branch": 0.48,
+   "invalid_or_none": 0.006666666666666667,
+   "counts": {
+    "exact": 41,
+    "parent_1hop": 12,
+    "child_1hop": 8,
+    "ancestor_2plus": 13,
+    "descendant_2plus": 3,
+    "wrong_branch": 72,
+    "invalid_or_none": 1
+   }
+  }
+ },
+ "n_items": 300,
+ "n_hit_turn_limit": 2,
+ "mean_tool_calls": 1.1433333333333333,
+ "tokens": {
+  "prompt": 513152,
+  "completion": 66556,
+  "reasoning": 0
+ },
+ "items_sha1": "1c09b03a26163e318e4eec72741cbc4aac2e0fc8",
+ "ontology_data_version": "cl/releases/2026-11-13/cl-basic.owl",
+ "normalization_sha1": "da88d7b5107f00aea0774211c187fb91ed0aca59",
+ "run_key": "c601a1e58b0367f4",
+ "config": {
+  "base_url": "http://localhost:8000/v1",
+  "model": "unsloth-gpt-oss-20b-BF16",
+  "seed": 1,
+  "num_examples": null,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 4096,
+  "max_turns": 8,
+  "max_workers": 8,
+  "request_timeout": 180.0,
+  "reasoning_effort": "low",
+  "extra_body": {},
+  "api_key_env": null,
+  "allow_remote": false,
+  "leave_out_own_collection": false,
+  "items": "/root/cellannotator/eval/data/eval_items.jsonl",
+  "out_dir": "/__modal/volumes/vo-AJMEPz17Xyd5d6MTDiAJUW/promotion_ckpt54/20261210T033722Z/base/frozen300/seed1"
+ }
+}

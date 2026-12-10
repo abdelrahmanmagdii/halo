@@ -1,0 +1,543 @@
+{
+ "run": "/Users/abd/halo-hackathon/probes/results/exp_dec8/promotion_ckpt54/run/20261210T033722Z",
+ "items": "eval_items.jsonl",
+ "items_sha1": "1c09b03a26163e318e4eec72741cbc4aac2e0fc8",
+ "n": 300,
+ "subset_sizes": {
+  "all": 300,
+  "clean": 150,
+  "noisy": 150,
+  "seen": 238,
+  "unseen": 62
+ },
+ "seen_definition": "gold (normalized) among v4 SFT view labels (v3/sft/views.jsonl, the build input 7a1fd421) or v4 GRPO pool item labels",
+ "seen_sft_only_size": 238,
+ "base": {
+  "seeds": {
+   "0": {
+    "complete": true,
+    "transport_errors": 0,
+    "items_sha1_matches": true,
+    "served_turn_parse_faults": 0,
+    "format_notes": [
+     "no final answer within 8 turns",
+     "no final answer within 8 turns"
+    ],
+    "parse_check_clean": true,
+    "turn_shapes": {
+     "analysis+call": 345,
+     "analysis+final": 298
+    },
+    "final_analysis": {
+     "text": 298
+    },
+    "hit_turn_limit": 2,
+    "mean_tool_calls": 1.15,
+    "items_with_2plus_searches": 25,
+    "exact": 0.25333333333333335,
+    "weighted_ci95": [
+     0.24647887323943662,
+     0.3351449275362319
+    ],
+    "weighted_all": 0.29,
+    "weighted_clean": 0.3,
+    "weighted_noisy": 0.28,
+    "weighted_seen": 0.32563025210084034,
+    "weighted_unseen": 0.1532258064516129
+   },
+   "1": {
+    "complete": true,
+    "transport_errors": 0,
+    "items_sha1_matches": true,
+    "served_turn_parse_faults": 0,
+    "format_notes": [
+     "no final answer within 8 turns",
+     "no final answer within 8 turns"
+    ],
+    "parse_check_clean": true,
+    "turn_shapes": {
+     "analysis+call": 343,
+     "analysis+final": 298
+    },
+    "final_analysis": {
+     "text": 298
+    },
+    "hit_turn_limit": 2,
+    "mean_tool_calls": 1.143,
+    "items_with_2plus_searches": 23,
+    "exact": 0.2633333333333333,
+    "weighted_ci95": [
+     0.24915824915824916,
+     0.3483754512635379
+    ],
+    "weighted_all": 0.29833333333333334,
+    "weighted_clean": 0.2833333333333333,
+    "weighted_noisy": 0.31333333333333335,
+    "weighted_seen": 0.33403361344537813,
+    "weighted_unseen": 0.16129032258064516
+   },
+   "2": {
+    "complete": true,
+    "transport_errors": 0,
+    "items_sha1_matches": true,
+    "served_turn_parse_faults": 0,
+    "format_notes": [
+     "no final answer within 8 turns"
+    ],
+    "parse_check_clean": true,
+    "turn_shapes": {
+     "analysis+call": 343,
+     "analysis+final": 299
+    },
+    "final_analysis": {
+     "text": 299
+    },
+    "hit_turn_limit": 1,
+    "mean_tool_calls": 1.143,
+    "items_with_2plus_searches": 24,
+    "exact": 0.2633333333333333,
+    "weighted_ci95": [
+     0.24744027303754265,
+     0.3490566037735849
+    ],
+    "weighted_all": 0.29833333333333334,
+    "weighted_clean": 0.32,
+    "weighted_noisy": 0.27666666666666667,
+    "weighted_seen": 0.3319327731092437,
+    "weighted_unseen": 0.1693548387096774
+   }
+  },
+  "mean_of_3_seeds": {
+   "weighted_all": 0.29555555555555557,
+   "weighted_clean": 0.3011111111111111,
+   "weighted_noisy": 0.29000000000000004,
+   "weighted_seen": 0.33053221288515405,
+   "weighted_unseen": 0.16129032258064516,
+   "exact": 0.26
+  },
+  "sd_weighted_all": 0.004811252243246896
+ },
+ "ckpt54": {
+  "seeds": {
+   "0": {
+    "complete": true,
+    "transport_errors": 0,
+    "items_sha1_matches": true,
+    "served_turn_parse_faults": 0,
+    "format_notes": [],
+    "parse_check_clean": true,
+    "turn_shapes": {
+     "analysis+call": 300,
+     "final": 300
+    },
+    "final_analysis": {
+     "empty": 300
+    },
+    "hit_turn_limit": 0,
+    "mean_tool_calls": 1.0,
+    "items_with_2plus_searches": 0,
+    "exact": 0.42333333333333334,
+    "weighted_ci95": [
+     0.391304347826087,
+     0.5237388724035609
+    ],
+    "weighted_all": 0.45666666666666667,
+    "weighted_clean": 0.4766666666666667,
+    "weighted_noisy": 0.43666666666666665,
+    "weighted_seen": 0.5483193277310925,
+    "weighted_unseen": 0.10483870967741936
+   },
+   "1": {
+    "complete": true,
+    "transport_errors": 0,
+    "items_sha1_matches": true,
+    "served_turn_parse_faults": 0,
+    "format_notes": [],
+    "parse_check_clean": true,
+    "turn_shapes": {
+     "analysis+call": 300,
+     "final": 300
+    },
+    "final_analysis": {
+     "empty": 300
+    },
+    "hit_turn_limit": 0,
+    "mean_tool_calls": 1.0,
+    "items_with_2plus_searches": 0,
+    "exact": 0.43333333333333335,
+    "weighted_ci95": [
+     0.4067796610169492,
+     0.5341296928327645
+    ],
+    "weighted_all": 0.4683333333333333,
+    "weighted_clean": 0.49,
+    "weighted_noisy": 0.44666666666666666,
+    "weighted_seen": 0.5630252100840336,
+    "weighted_unseen": 0.10483870967741936
+   },
+   "2": {
+    "complete": true,
+    "transport_errors": 0,
+    "items_sha1_matches": true,
+    "served_turn_parse_faults": 0,
+    "format_notes": [],
+    "parse_check_clean": true,
+    "turn_shapes": {
+     "analysis+call": 300,
+     "final": 300
+    },
+    "final_analysis": {
+     "empty": 300
+    },
+    "hit_turn_limit": 0,
+    "mean_tool_calls": 1.0,
+    "items_with_2plus_searches": 0,
+    "exact": 0.43,
+    "weighted_ci95": [
+     0.39679715302491103,
+     0.5247148288973384
+    ],
+    "weighted_all": 0.46,
+    "weighted_clean": 0.48333333333333334,
+    "weighted_noisy": 0.43666666666666665,
+    "weighted_seen": 0.5546218487394958,
+    "weighted_unseen": 0.0967741935483871
+   }
+  },
+  "mean_of_3_seeds": {
+   "weighted_all": 0.46166666666666667,
+   "weighted_clean": 0.48333333333333334,
+   "weighted_noisy": 0.43999999999999995,
+   "weighted_seen": 0.5553221288515406,
+   "weighted_unseen": 0.10215053763440861,
+   "exact": 0.4288888888888889
+  },
+  "sd_weighted_all": 0.006009252125773308
+ },
+ "paired_ckpt54_minus_base": {
+  "0": {
+   "n": 300,
+   "n_collections": 46,
+   "gap": 0.16666666666666666,
+   "ci95": [
+    0.10676156583629894,
+    0.22678571428571428
+   ]
+  },
+  "1": {
+   "n": 300,
+   "n_collections": 46,
+   "gap": 0.17,
+   "ci95": [
+    0.11609907120743033,
+    0.22259136212624583
+   ]
+  },
+  "2": {
+   "n": 300,
+   "n_collections": 46,
+   "gap": 0.16166666666666665,
+   "ci95": [
+    0.1021671826625387,
+    0.21951219512195122
+   ]
+  },
+  "mean_gap": 0.1661111111111111,
+  "mean_of_3_seeds": {
+   "gap": 0.16611111111111113,
+   "ci95": [
+    0.11168384879725086,
+    0.22153846153846155
+   ]
+  }
+ },
+ "paired_ckpt54_minus_knn_loco": {
+  "0": {
+   "n": 300,
+   "n_collections": 46,
+   "gap": 0.016666666666666666,
+   "ci95": [
+    -0.028268551236749116,
+    0.06422018348623854
+   ]
+  },
+  "1": {
+   "n": 300,
+   "n_collections": 46,
+   "gap": 0.028333333333333332,
+   "ci95": [
+    -0.01608187134502924,
+    0.07641196013289037
+   ]
+  },
+  "2": {
+   "n": 300,
+   "n_collections": 46,
+   "gap": 0.02,
+   "ci95": [
+    -0.024691358024691357,
+    0.06785714285714285
+   ]
+  },
+  "mean_gap": 0.021666666666666667,
+  "mean_of_3_seeds": {
+   "gap": 0.021666666666666667,
+   "ci95": [
+    -0.022331154684095862,
+    0.06887486855941115
+   ]
+  }
+ },
+ "paired_exact_ckpt54_minus_knn_loco": {
+  "0": {
+   "gap": 0.04666666666666667,
+   "ci95": [
+    0.0,
+    0.09580838323353294
+   ]
+  },
+  "1": {
+   "gap": 0.056666666666666664,
+   "ci95": [
+    0.011695906432748537,
+    0.10507246376811594
+   ]
+  },
+  "2": {
+   "gap": 0.05333333333333334,
+   "ci95": [
+    0.006993006993006993,
+    0.10175438596491228
+   ]
+  },
+  "mean_of_3_seeds": {
+   "gap": 0.05222222222222222,
+   "ci95": [
+    0.00684931506849315,
+    0.10058479532163743
+   ]
+  }
+ },
+ "baselines": {
+  "knn_grid": "(k, reference_marker_depth, tissue_restricted)",
+  "knn_chosen": [
+   3,
+   25,
+   false
+  ],
+  "knn_loco": {
+   "[1, 15, False]": {
+    "weighted": 0.41342876618950236,
+    "exact": 0.36264485344239944,
+    "n": 1467
+   },
+   "[1, 15, True]": {
+    "weighted": 0.38479890933878663,
+    "exact": 0.3442399454669393,
+    "n": 1467
+   },
+   "[1, 25, False]": {
+    "weighted": 0.41922290388548056,
+    "exact": 0.3660531697341513,
+    "n": 1467
+   },
+   "[1, 25, True]": {
+    "weighted": 0.3878663940013633,
+    "exact": 0.34696659850034084,
+    "n": 1467
+   },
+   "[3, 15, False]": {
+    "weighted": 0.4168370824812543,
+    "exact": 0.36809815950920244,
+    "n": 1467
+   },
+   "[3, 15, True]": {
+    "weighted": 0.3830947511929107,
+    "exact": 0.3442399454669393,
+    "n": 1467
+   },
+   "[3, 25, False]": {
+    "weighted": 0.440013633265167,
+    "exact": 0.3885480572597137,
+    "n": 1467
+   },
+   "[3, 25, True]": {
+    "weighted": 0.39025221540558963,
+    "exact": 0.35310156782549423,
+    "n": 1467
+   },
+   "[5, 15, False]": {
+    "weighted": 0.4267211997273347,
+    "exact": 0.3728698023176551,
+    "n": 1467
+   },
+   "[5, 15, True]": {
+    "weighted": 0.38173142467620996,
+    "exact": 0.34355828220858897,
+    "n": 1467
+   },
+   "[5, 25, False]": {
+    "weighted": 0.43626448534423995,
+    "exact": 0.3830947511929107,
+    "n": 1467
+   },
+   "[5, 25, True]": {
+    "weighted": 0.3827539195637355,
+    "exact": 0.34628493524199044,
+    "n": 1467
+   }
+  },
+  "n_reference": 2361,
+  "n_reference_fine": 1467,
+  "items": "cellannotator/eval/data/eval_items.jsonl",
+  "items_sha1": "1c09b03a26163e318e4eec72741cbc4aac2e0fc8",
+  "results": {
+   "tissue_majority_fine": {
+    "all": {
+     "n": 300,
+     "n_collections": 46,
+     "exact": 0.03,
+     "weighted": 0.03,
+     "weighted_ci95": [
+      0.011976047904191617,
+      0.050793650793650794
+     ],
+     "on_lineage": 0.03666666666666667,
+     "wrong_branch": 0.9633333333333334,
+     "invalid_or_none": 0.0,
+     "counts": {
+      "exact": 9,
+      "parent_1hop": 0,
+      "child_1hop": 0,
+      "ancestor_2plus": 1,
+      "descendant_2plus": 1,
+      "wrong_branch": 289,
+      "invalid_or_none": 0
+     }
+    },
+    "clean": {
+     "n": 150,
+     "n_collections": 39,
+     "exact": 0.02666666666666667,
+     "weighted": 0.02666666666666667,
+     "weighted_ci95": [
+      0.005813953488372093,
+      0.05454545454545454
+     ],
+     "on_lineage": 0.02666666666666667,
+     "wrong_branch": 0.9733333333333334,
+     "invalid_or_none": 0.0,
+     "counts": {
+      "exact": 4,
+      "parent_1hop": 0,
+      "child_1hop": 0,
+      "ancestor_2plus": 0,
+      "descendant_2plus": 0,
+      "wrong_branch": 146,
+      "invalid_or_none": 0
+     }
+    },
+    "noisy": {
+     "n": 150,
+     "n_collections": 42,
+     "exact": 0.03333333333333333,
+     "weighted": 0.03333333333333333,
+     "weighted_ci95": [
+      0.007142857142857143,
+      0.06382978723404255
+     ],
+     "on_lineage": 0.04666666666666667,
+     "wrong_branch": 0.9533333333333334,
+     "invalid_or_none": 0.0,
+     "counts": {
+      "exact": 5,
+      "parent_1hop": 0,
+      "child_1hop": 0,
+      "ancestor_2plus": 1,
+      "descendant_2plus": 1,
+      "wrong_branch": 143,
+      "invalid_or_none": 0
+     }
+    }
+   },
+   "knn_loco": {
+    "all": {
+     "n": 300,
+     "n_collections": 46,
+     "exact": 0.37666666666666665,
+     "weighted": 0.44,
+     "weighted_ci95": [
+      0.38996763754045305,
+      0.49070631970260226
+     ],
+     "on_lineage": 0.6933333333333334,
+     "wrong_branch": 0.30666666666666664,
+     "invalid_or_none": 0.0,
+     "counts": {
+      "exact": 113,
+      "parent_1hop": 38,
+      "child_1hop": 9,
+      "ancestor_2plus": 46,
+      "descendant_2plus": 2,
+      "wrong_branch": 92,
+      "invalid_or_none": 0
+     }
+    },
+    "clean": {
+     "n": 150,
+     "n_collections": 39,
+     "exact": 0.3933333333333333,
+     "weighted": 0.4633333333333333,
+     "weighted_ci95": [
+      0.3885350318471338,
+      0.5414012738853503
+     ],
+     "on_lineage": 0.72,
+     "wrong_branch": 0.28,
+     "invalid_or_none": 0.0,
+     "counts": {
+      "exact": 59,
+      "parent_1hop": 21,
+      "child_1hop": 5,
+      "ancestor_2plus": 23,
+      "descendant_2plus": 0,
+      "wrong_branch": 42,
+      "invalid_or_none": 0
+     }
+    },
+    "noisy": {
+     "n": 150,
+     "n_collections": 42,
+     "exact": 0.36,
+     "weighted": 0.4166666666666667,
+     "weighted_ci95": [
+      0.34375,
+      0.49642857142857144
+     ],
+     "on_lineage": 0.6666666666666666,
+     "wrong_branch": 0.3333333333333333,
+     "invalid_or_none": 0.0,
+     "counts": {
+      "exact": 54,
+      "parent_1hop": 17,
+      "child_1hop": 4,
+      "ancestor_2plus": 23,
+      "descendant_2plus": 2,
+      "wrong_branch": 50,
+      "invalid_or_none": 0
+     }
+    }
+   }
+  }
+ },
+ "harness_fine_knn_top1": {
+  "n": 300,
+  "weighted": 0.42333333333333334,
+  "exact": 0.4,
+  "ci95": [
+   0.35714285714285715,
+   0.48698884758364314
+  ],
+  "gold_in_top5_exact": 0.5966666666666667
+ }
+}

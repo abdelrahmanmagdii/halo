@@ -1,0 +1,212 @@
+{
+ "knn_grid": "(k, reference_marker_depth, tissue_restricted)",
+ "knn_chosen": [
+  3,
+  25,
+  false
+ ],
+ "knn_loco": {
+  "[1, 15, False]": {
+   "weighted": 0.41342876618950236,
+   "exact": 0.36264485344239944,
+   "n": 1467
+  },
+  "[1, 15, True]": {
+   "weighted": 0.38479890933878663,
+   "exact": 0.3442399454669393,
+   "n": 1467
+  },
+  "[1, 25, False]": {
+   "weighted": 0.41922290388548056,
+   "exact": 0.3660531697341513,
+   "n": 1467
+  },
+  "[1, 25, True]": {
+   "weighted": 0.3878663940013633,
+   "exact": 0.34696659850034084,
+   "n": 1467
+  },
+  "[3, 15, False]": {
+   "weighted": 0.4168370824812543,
+   "exact": 0.36809815950920244,
+   "n": 1467
+  },
+  "[3, 15, True]": {
+   "weighted": 0.3830947511929107,
+   "exact": 0.3442399454669393,
+   "n": 1467
+  },
+  "[3, 25, False]": {
+   "weighted": 0.440013633265167,
+   "exact": 0.3885480572597137,
+   "n": 1467
+  },
+  "[3, 25, True]": {
+   "weighted": 0.39025221540558963,
+   "exact": 0.35310156782549423,
+   "n": 1467
+  },
+  "[5, 15, False]": {
+   "weighted": 0.4267211997273347,
+   "exact": 0.3728698023176551,
+   "n": 1467
+  },
+  "[5, 15, True]": {
+   "weighted": 0.38173142467620996,
+   "exact": 0.34355828220858897,
+   "n": 1467
+  },
+  "[5, 25, False]": {
+   "weighted": 0.43626448534423995,
+   "exact": 0.3830947511929107,
+   "n": 1467
+  },
+  "[5, 25, True]": {
+   "weighted": 0.3827539195637355,
+   "exact": 0.34628493524199044,
+   "n": 1467
+  }
+ },
+ "n_reference": 2361,
+ "n_reference_fine": 1467,
+ "items": "cellannotator/eval/data/eval_items.jsonl",
+ "items_sha1": "1c09b03a26163e318e4eec72741cbc4aac2e0fc8",
+ "results": {
+  "tissue_majority_fine": {
+   "all": {
+    "n": 300,
+    "n_collections": 46,
+    "exact": 0.03,
+    "weighted": 0.03,
+    "weighted_ci95": [
+     0.011976047904191617,
+     0.050793650793650794
+    ],
+    "on_lineage": 0.03666666666666667,
+    "wrong_branch": 0.9633333333333334,
+    "invalid_or_none": 0.0,
+    "counts": {
+     "exact": 9,
+     "parent_1hop": 0,
+     "child_1hop": 0,
+     "ancestor_2plus": 1,
+     "descendant_2plus": 1,
+     "wrong_branch": 289,
+     "invalid_or_none": 0
+    }
+   },
+   "clean": {
+    "n": 150,
+    "n_collections": 39,
+    "exact": 0.02666666666666667,
+    "weighted": 0.02666666666666667,
+    "weighted_ci95": [
+     0.005813953488372093,
+     0.05454545454545454
+    ],
+    "on_lineage": 0.02666666666666667,
+    "wrong_branch": 0.9733333333333334,
+    "invalid_or_none": 0.0,
+    "counts": {
+     "exact": 4,
+     "parent_1hop": 0,
+     "child_1hop": 0,
+     "ancestor_2plus": 0,
+     "descendant_2plus": 0,
+     "wrong_branch": 146,
+     "invalid_or_none": 0
+    }
+   },
+   "noisy": {
+    "n": 150,
+    "n_collections": 42,
+    "exact": 0.03333333333333333,
+    "weighted": 0.03333333333333333,
+    "weighted_ci95": [
+     0.007142857142857143,
+     0.06382978723404255
+    ],
+    "on_lineage": 0.04666666666666667,
+    "wrong_branch": 0.9533333333333334,
+    "invalid_or_none": 0.0,
+    "counts": {
+     "exact": 5,
+     "parent_1hop": 0,
+     "child_1hop": 0,
+     "ancestor_2plus": 1,
+     "descendant_2plus": 1,
+     "wrong_branch": 143,
+     "invalid_or_none": 0
+    }
+   }
+  },
+  "knn_loco": {
+   "all": {
+    "n": 300,
+    "n_collections": 46,
+    "exact": 0.37666666666666665,
+    "weighted": 0.44,
+    "weighted_ci95": [
+     0.38996763754045305,
+     0.49070631970260226
+    ],
+    "on_lineage": 0.6933333333333334,
+    "wrong_branch": 0.30666666666666664,
+    "invalid_or_none": 0.0,
+    "counts": {
+     "exact": 113,
+     "parent_1hop": 38,
+     "child_1hop": 9,
+     "ancestor_2plus": 46,
+     "descendant_2plus": 2,
+     "wrong_branch": 92,
+     "invalid_or_none": 0
+    }
+   },
+   "clean": {
+    "n": 150,
+    "n_collections": 39,
+    "exact": 0.3933333333333333,
+    "weighted": 0.4633333333333333,
+    "weighted_ci95": [
+     0.3885350318471338,
+     0.5414012738853503
+    ],
+    "on_lineage": 0.72,
+    "wrong_branch": 0.28,
+    "invalid_or_none": 0.0,
+    "counts": {
+     "exact": 59,
+     "parent_1hop": 21,
+     "child_1hop": 5,
+     "ancestor_2plus": 23,
+     "descendant_2plus": 0,
+     "wrong_branch": 42,
+     "invalid_or_none": 0
+    }
+   },
+   "noisy": {
+    "n": 150,
+    "n_collections": 42,
+    "exact": 0.36,
+    "weighted": 0.4166666666666667,
+    "weighted_ci95": [
+     0.34375,
+     0.49642857142857144
+    ],
+    "on_lineage": 0.6666666666666666,
+    "wrong_branch": 0.3333333333333333,
+    "invalid_or_none": 0.0,
+    "counts": {
+     "exact": 54,
+     "parent_1hop": 17,
+     "child_1hop": 4,
+     "ancestor_2plus": 23,
+     "descendant_2plus": 2,
+     "wrong_branch": 50,
+     "invalid_or_none": 0
+    }
+   }
+  }
+ }
+}

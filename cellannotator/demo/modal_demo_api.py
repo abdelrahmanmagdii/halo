@@ -1,6 +1,7 @@
 """Live CellAnnotator demo API on Modal for the Lovable site: a CPU web front with CORS, and one H100 that serves
-grpo-wc/checkpoint-108 from the halo-runs volume, mounted read only, with the vLLM flags of score_model.py (the
-eval_command) and the network blocked, and answers through annotation.py. Both scale to zero after 60 idle seconds,
+grpo-wc-v4/checkpoint-54 from the halo-v3 volume of the Modal environment exp-dec8, mounted read only, with the vLLM
+flags of score_model.py (the eval_command) and the network blocked, and answers through annotation.py with the hybrid
+search_cl the model was trained and scored with. Both scale to zero after 60 idle seconds,
 and at most one container of each runs.
 
     GET  /health                                  {"status": "ok", "model": ...}
@@ -19,8 +20,8 @@ from ..eval import score_model
 from . import annotation
 
 HF_MODEL = "abdelrahmanmagdii/cellannotator-gpt-oss-20b-halo"
-SCRATCH = "/mnt/halo"
-CHECKPOINT = f"{SCRATCH}/checkpoints/cellannotator-lora-grpo-wc/checkpoint-108"
+RUNS = "/mnt/v3"
+CHECKPOINT = f"{RUNS}/checkpoints/cellannotator-lora-grpo-wc-v4/checkpoint-54"
 SERVED_NAME = "cellannotator-gpt-oss-20b-halo"
 PORT = 8000
 # A Modal web request lasts at most 150 s, so /annotate waits less and hands a longer job over to /jobs.
@@ -52,7 +53,7 @@ gpu_image = with_sources(
     .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HUB_OFFLINE": "1", "HF_HOME": "/tmp/hf"})
 )
 web_image = with_sources(modal.Image.debian_slim(python_version="3.12").pip_install("fastapi==0.115.12"))
-volume = modal.Volume.from_name("halo-runs", version=2)
+volume = modal.Volume.from_name("halo-v3", environment_name="exp-dec8", version=2)
 
 with web_image.imports():
     from fastapi import FastAPI, Request
@@ -63,7 +64,7 @@ with web_image.imports():
 @app.cls(
     image=gpu_image,
     gpu="H100",
-    volumes={SCRATCH: volume.read_only()},
+    volumes={RUNS: volume.read_only()},
     timeout=600,
     startup_timeout=1200,
     scaledown_window=60,

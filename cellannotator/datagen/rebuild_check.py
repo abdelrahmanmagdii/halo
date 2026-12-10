@@ -1,8 +1,9 @@
 """Rebuilds, with no network and no API key, every CellAnnotator file that a deterministic step makes, and checks it
-byte for byte against the released copy: the eval, dev and kNN items from the Census pull, the SFT views, the offline
-GRPO rows from the pool rollouts and the same rows with the White Circle verdicts mixed in. The SFT v2 rows came from
-paid teacher calls, so their SHA-256 is checked instead. Then runs the data generation and eval tests. From the root
-of the checkout, with the dataset downloaded:
+byte for byte against the released copy: the eval, dev and kNN items from the Census pull, the SFT views, the SFT v4
+rows, and for SFT v2 and SFT v4 the offline GRPO rows from the pool rollouts and the same rows with the White Circle
+verdicts mixed in. The SFT v2 rows came from paid teacher calls and v3b's general rows from sampled answers, so their
+SHA-256 is checked instead. Then runs the data generation, eval, training and demo tests. From the root of the
+checkout, with the dataset downloaded:
 
     CELLANNOTATOR_DATA=<dataset directory> python3 -m cellannotator.datagen.rebuild_check
 
@@ -19,8 +20,32 @@ from pathlib import Path
 from .sft_views import DATA, REPO, load_views, write_jsonl
 
 EVAL_DATA = REPO / "cellannotator/eval/data"
-SFT_V2_SHA256 = "faa135fe4b5f10df5f521532ce54a46475da145a259f0394e04423f1552cf30b"
-TESTS = ("cellannotator/datagen/tests", "cellannotator/eval/tests")
+# Rows that came from paid or sampled calls: checked by hash, not rebuilt.
+SAMPLED_SHA256 = {
+    "sft/v2/train_v2.jsonl": "faa135fe4b5f10df5f521532ce54a46475da145a259f0394e04423f1552cf30b",
+    "sft/v3b/train_v3b.jsonl": "260c2bbd3772581232eb1d59ec155d5448e54e60ab922201663fb60ca42b04e6",
+}
+# Each GRPO build: its pool rollouts, its rows, its White Circle verdicts and its mixed rows.
+GRPO_BUILDS = {
+    "sft v2": (
+        "grpo/rollouts_sftv2_602",
+        "grpo/grpo_rows_sftv2_602.jsonl",
+        "grpo_wc/records_sftv2_602.jsonl",
+        "grpo_wc/grpo_rows_sftv2_602_wc.jsonl",
+    ),
+    "sft v4": (
+        "grpo_v4/rollouts_sftv4_1214",
+        "grpo_v4/grpo_rows_v4.jsonl",
+        "grpo_v4_wc/records_v4.jsonl",
+        "grpo_v4_wc/grpo_rows_wc_v4.jsonl",
+    ),
+}
+TESTS = (
+    "cellannotator/datagen/tests",
+    "cellannotator/eval/tests",
+    "cellannotator/train/tests",
+    "cellannotator/demo/tests",
+)
 
 
 def sha256(path: Path) -> str:
@@ -69,36 +94,50 @@ def main() -> int:
         write_jsonl(out / "views.jsonl", load_views(items))
         same("sft views", out / "views.jsonl", DATA / "sft/views.jsonl", failures)
 
-        rows, mixed = out / "grpo_rows.jsonl", out / "grpo_rows_wc.jsonl"
-        run(
-            [
-                sys.executable,
-                "cellannotator/train/grpo_rows.py",
-                str(DATA / "grpo/rollouts_sftv2_602"),
-                "--out",
-                str(rows),
-            ]
-        )
-        same("grpo rows", rows, DATA / "grpo/grpo_rows_sftv2_602.jsonl", failures)
-        run(
-            [
-                sys.executable,
-                "cellannotator/train/grpo_reward_mix.py",
-                "--rows",
-                str(rows),
-                "--records",
-                str(DATA / "grpo_wc/records_sftv2_602.jsonl"),
-                "--out",
-                str(mixed),
-            ]
-        )
-        same("grpo rows + White Circle", mixed, DATA / "grpo_wc/grpo_rows_sftv2_602_wc.jsonl", failures)
+        for name, (rollouts, released_rows, records, released_mixed) in GRPO_BUILDS.items():
+            rows, mixed = out / f"{name}_grpo_rows.jsonl", out / f"{name}_grpo_rows_wc.jsonl"
+            run([sys.executable, "cellannotator/train/grpo_rows.py", str(DATA / rollouts), "--out", str(rows)])
+            same(f"{name} grpo rows", rows, DATA / released_rows, failures)
+            run(
+                [
+                    sys.executable,
+                    "cellannotator/train/grpo_reward_mix.py",
+                    "--rows",
+                    str(rows),
+                    "--records",
+                    str(DATA / records),
+                    "--out",
+                    str(mixed),
+                ]
+            )
+            same(f"{name} grpo rows + White Circle", mixed, DATA / released_mixed, failures)
 
-    sft_v2 = DATA / "sft/v2/train_v2.jsonl"
-    ok = sha256(sft_v2) == SFT_V2_SHA256
-    print(f"{'ok  ' if ok else 'FAIL'} sft v2 rows (teacher calls, checked by hash): {sha256(sft_v2)[:16]}")
-    if not ok:
-        failures.append("sft v2 rows")
+        v4 = out / "sft_v4"
+        run(
+            [
+                sys.executable,
+                "-m",
+                "cellannotator.datagen.v4_data",
+                "build",
+                "--data",
+                str(DATA),
+                "--v3-run",
+                str(DATA / "sft/v4/base_rollouts_v3"),
+                "--v3b",
+                str(DATA / "sft/v3b/train_v3b.jsonl"),
+                "--out",
+                str(v4),
+            ]
+        )
+        for name in ("train_v4.jsonl", "answer_contexts.jsonl", "build_report.json"):
+            same("sft v4 rows", v4 / name, DATA / "sft/v4" / name, failures)
+
+    for path, expected in SAMPLED_SHA256.items():
+        digest = sha256(DATA / path)
+        ok = digest == expected
+        print(f"{'ok  ' if ok else 'FAIL'} {path} (paid or sampled calls, checked by hash): {digest[:16]}")
+        if not ok:
+            failures.append(path)
 
     tests = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *TESTS],

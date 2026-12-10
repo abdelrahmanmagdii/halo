@@ -1,0 +1,65 @@
+# CellAnnotator Stage 2 on SFT v4: gptoss20b_lora_grpo_wc.yaml's recipe with the starting model and the rows changed.
+# 108 offline GRPO steps of LoRA on one B200 over v4's own rollouts: the turns SFT v4's checkpoint-1214 sampled on the
+# GRPO pool (8 seeds at temperature 0.8, hybrid search_cl with each item's own collection left out), each with its
+# Cell Ontology grade times 0.85 + 0.15 * the share of three White Circle policies it did not break
+# (grpo_reward_mix.py). Merged saves at steps 54 and 108; the submitted model is checkpoint-54, so max_steps stays 108
+# to keep the cosine schedule up to step 54 the one it trained with.
+# Launched through modal_grpo.py, which runs from the root of the checkout:
+#   PYTHONPATH=. python scripts/training/grpo/offline.py cellannotator/train/gptoss20b_lora_grpo_wc_v4.yaml
+
+# The second epoch of SFT v4, where modal_grpo.py mounts the volume halo-runs.
+model_name_or_path: /mnt/halo/checkpoints/cellannotator-lora-sftv4/checkpoint-1214
+model_init_kwargs:
+  output_router_logits: true                   # for the moe/* metrics; a policy-gradient loss adds no router aux term
+moe_balancing: none
+attn_implementation: flash_attention_4         # Blackwell; carries the live sinks
+reset_sinks: false                             # score the rollouts with the sinks the serving engine kept on
+expert_parallel_size: 1
+
+# One row per context: the turns the rollouts sampled there and the mixed reward of each.
+dataset:
+- ./cellannotator/train/data/grpo_rows.jsonl
+test_size: 0.1                                 # the driver reads a test split even with evaluation off
+tools_field: tools
+reasoning_effort_field: reasoning_effort       # every row carries "low", the level the rollouts requested
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+generate_eval_examples: false
+log_decoded_samples: true
+
+use_peft: true                                 # fresh adapters over the merged model, the same shape SFT trained
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true                # the save is a merged model vLLM serves as is
+
+max_prompt_length: 1536                        # the longest context of v4's rows is 1,217 tokens
+max_completion_length: 512                     # v4's longest sampled turn is about 170 tokens
+advantage_method: quantile_norm
+loss_type: dapo
+kl_beta: 0.05                                  # k3 KL to the model with its adapters off, which is v4's checkpoint-1214
+initial_min_log_prob: -0.5                     # ramps to min_log_prob, -3.0
+per_device_train_batch_size: 1                 # one row per forward, so nothing is padded
+gradient_accumulation_steps: 8                 # eight rows per step, the size of one group
+max_steps: 108                                 # 864 completions; one pass over the pool is 422 steps
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+output_dir: checkpoints/cellannotator-lora-grpo-wc_v4
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 54                                 # merged models at 54 and 108; a save leaves the live model as it was
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_drop_last: true

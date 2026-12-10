@@ -1,0 +1,104 @@
+{
+ "complete": true,
+ "n_errored": 0,
+ "errored_item_ids": [],
+ "metrics": {
+  "all": {
+   "n": 300,
+   "n_collections": 46,
+   "exact": 0.42333333333333334,
+   "weighted": 0.45666666666666667,
+   "weighted_ci95": [
+    0.391304347826087,
+    0.5237388724035609
+   ],
+   "on_lineage": 0.5666666666666667,
+   "wrong_branch": 0.43333333333333335,
+   "invalid_or_none": 0.0,
+   "counts": {
+    "exact": 127,
+    "parent_1hop": 20,
+    "child_1hop": 9,
+    "ancestor_2plus": 7,
+    "descendant_2plus": 7,
+    "wrong_branch": 130,
+    "invalid_or_none": 0
+   }
+  },
+  "clean": {
+   "n": 150,
+   "n_collections": 39,
+   "exact": 0.44,
+   "weighted": 0.4766666666666667,
+   "weighted_ci95": [
+    0.39097744360902253,
+    0.562015503875969
+   ],
+   "on_lineage": 0.6133333333333333,
+   "wrong_branch": 0.38666666666666666,
+   "invalid_or_none": 0.0,
+   "counts": {
+    "exact": 66,
+    "parent_1hop": 11,
+    "child_1hop": 5,
+    "ancestor_2plus": 7,
+    "descendant_2plus": 3,
+    "wrong_branch": 58,
+    "invalid_or_none": 0
+   }
+  },
+  "noisy": {
+   "n": 150,
+   "n_collections": 42,
+   "exact": 0.4066666666666667,
+   "weighted": 0.43666666666666665,
+   "weighted_ci95": [
+    0.3525641025641026,
+    0.5194805194805194
+   ],
+   "on_lineage": 0.52,
+   "wrong_branch": 0.48,
+   "invalid_or_none": 0.0,
+   "counts": {
+    "exact": 61,
+    "parent_1hop": 9,
+    "child_1hop": 4,
+    "ancestor_2plus": 0,
+    "descendant_2plus": 4,
+    "wrong_branch": 72,
+    "invalid_or_none": 0
+   }
+  }
+ },
+ "n_items": 300,
+ "n_hit_turn_limit": 0,
+ "mean_tool_calls": 1.0,
+ "tokens": {
+  "prompt": 430355,
+  "completion": 38378,
+  "reasoning": 0
+ },
+ "items_sha1": "1c09b03a26163e318e4eec72741cbc4aac2e0fc8",
+ "ontology_data_version": "cl/releases/2026-11-13/cl-basic.owl",
+ "normalization_sha1": "da88d7b5107f00aea0774211c187fb91ed0aca59",
+ "run_key": "ea7252aa5a13e26a",
+ "config": {
+  "base_url": "http://localhost:8000/v1",
+  "model": "cellannotator-v4-grpo-wc",
+  "seed": 0,
+  "num_examples": null,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 4096,
+  "max_turns": 8,
+  "max_workers": 8,
+  "request_timeout": 180.0,
+  "reasoning_effort": "low",
+  "extra_body": {},
+  "api_key_env": null,
+  "allow_remote": false,
+  "leave_out_own_collection": false,
+  "items": "/root/cellannotator/eval/data/eval_items.jsonl",
+  "out_dir": "/__modal/volumes/vo-AJMEPz17Xyd5d6MTDiAJUW/promotion_ckpt54/20261210T033722Z/ckpt54/frozen300/seed0"
+ }
+}
