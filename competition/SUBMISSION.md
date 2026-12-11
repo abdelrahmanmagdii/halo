@@ -53,6 +53,19 @@ and `whole_launch` passed on every repeat: all 8 launches wrote 100000 rows and 
 
 From launch to exit the median launch took 28.6 s on the base and 23.1 s with the change.
 
+The same code on six other rows, each run by `compare.py run` at commit `86cf90fc` in its own CPU-only Modal
+container with 18 CPU cores and 24 GiB. These rates are not comparable with the B200 result above or across rows.
+The four checks passed on every repeat of each row. The two Muse tokenization rows were not run.
+
+| Row | Base | Head | Gain | Noise margin |
+|---|---|---|---|---|
+| `gpt-oss-20b-tokenization-cpu16`, text-tokens/s | 3533331.8 | 5797644.5 | 1.6408 | 0.094 |
+| `gemma4-26b-a4b-tokenization-cpu16`, text-tokens/s | 2658400.9 | 3596515.4 | 1.3529 | 0.180 |
+| `nemotron-3.5-lightning-tokenization-cpu16`, text-tokens/s | 3643865.2 | 6381152.8 | 1.7512 | 0.193 |
+| `inkling2-small-tokenization-cpu16`, text-tokens/s | 3491590.0 | 6034190.1 | 1.7282 | 0.095 |
+| `qwen3-4b-tokenization-cpu16`, text-tokens/s | 3084086.7 | 4812948.6 | 1.5606 | 0.040 |
+| `mistral-small-4-data-processing-cpu16`, rows/s | 3540.4 | 5762.0 | 1.6275 | 0.072 |
+
 ## How to reproduce
 
 ```bash
@@ -62,7 +75,8 @@ python scripts/benchmarks/reference/compare.py measure mistral-small-4-tokenizat
 The row uses no GPU: 16 map workers on 16 pinned CPUs. It was measured on Modal, in one container with one B200,
 18 CPU cores and 48 GiB on `public.ecr.aws/whitecircle/halo:blackwell-1.3.1`. The whole `compare.py run` took 5
 minutes there (278 s for 8 launches), and one launch 22.4 to 29.2 s. The kit's `result.json`, its report, the
-container's log and the two profile files are in `competition/artifacts/opt-mistral/`.
+container's log and the two profile files are in `competition/artifacts/opt-mistral/`, and the six other rows'
+results in its `cross-check/` folder.
 
 ## What it builds on
 

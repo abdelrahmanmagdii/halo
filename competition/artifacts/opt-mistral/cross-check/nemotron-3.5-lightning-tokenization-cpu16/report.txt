@@ -1,0 +1,25 @@
+nemotron-3.5-lightning-tokenization-cpu16: base f46dfdbb0bd1, head 86cf90fcde4f
+CPU only: 16 map workers on CPUs 0-15
+point                   base text-tokens/s  head text-tokens/s  speedup  checks
+whole sample                   3,643,865.2         6,381,152.8    1.751  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.751 (+75.1%, 1 points outside noise)
+
+result:
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 3
+  baseline: 3643865.2
+  value: 6381152.8
+  conditions: 'reference row nemotron-3.5-lightning-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only,
+    16 map workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 1.7512 (+75.12%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 56.6/44.8, 48.4. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 12.3/11.8. The head''s warm-up launch in the clock over its measured median: whole sample 1.14. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.65 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 3643865.2
+    value: 6381152.8
+
