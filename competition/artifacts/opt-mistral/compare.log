@@ -1,0 +1,260 @@
+✓ Initialized. View run at 
+https://modal.com/apps/abdelrahmanmagdii/main/ap-a3UDFB0uxTwstjTQudEiHZ
+Building image im-mNkR6hx4E64jW9lJjwhs97
+
+=> Step 0: FROM public.ecr.aws/whitecircle/halo:blackwell-1.3.1
+Getting image source signatures
+Copying blob sha256:9c5b768a87a88f8781579d28a17aba9266fe0bf6edca1cfb2da94b834520e440
+Copying blob sha256:bf7ca59c8ae80107c9a05f8a2a7897a926283a1a0518b63eae10eb96501aae1a
+Copying blob sha256:351600bfb3e586b0d370ebea1838a5f01e488cfd701bd60e821eaf580c6ee30c
+Copying blob sha256:bd7b8ba21fda66a2d28aaf0ee3551173493008ef971f7b210f8fa97217bb5ac9
+Copying blob sha256:d4f86a1b7b4825d47fae413b5d7454195b16bf7bf43bc50adbcea57a9ee0ff7f
+Copying blob sha256:c52dfb296460a46e167243eff7130361f39a06b61dbb4515f0825bb9c1dd500f
+Copying blob sha256:76ad6bb7894ff2002c67442ad6f15eb83c2eaa587c63d428e40a46f7db6d1e42
+Copying blob sha256:8bb7ec958af196ecfb36b5faba5cbc75c84dbf1ee7a4aa2295f1200c031ff85b
+Copying blob sha256:659b82c03647af401e46282852bd308fc5f9773d7bb8a97a1d2f72a7bee5d11f
+Copying blob sha256:dc362704f4f5296dceb006cef99c9f5e072bb73d8f2a76e56c698d01f61b415c
+Copying blob sha256:505b3596871dc848819564871685b867b9172d390f4cf2bb20cd66287220ff0c
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:633c2bbdc5a381fe0fc52c3fa9a47fe59748e3e8b875c43dc9759c026af5790d
+Copying blob sha256:260dfa2eefccbdb5ee4b64b3eb1bfb2df4f32d65bf6f37179746b6d502231feb
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:01356f1b0935b8b2d3cfc273ee55bb7881c425d3baabd26cb8e956f518d82f83
+Copying blob sha256:424c83b320cadc484f14b0dd6fc26d1592b2b41e89cdd1a01291d727b17a9b9f
+Copying blob sha256:1ae6d982214873b3a74aee269f113ae7c06f931b1264427a3a2dcd3a205da0ae
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:9481e6e9388577012ea6bab8e387ef3df276a4098bbf3c5a8b099d2afbdbca3d
+Copying blob sha256:1caf6fefe197d6830e8f6163660cbcc3b10e6d192fc95dbe6b211bd0190a1904
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:78240c5b93e4d06370202bd00ba6196af66e171601e7e1ae7766df8b373d93d0
+Copying blob sha256:e695841f5d56504a5a94a6342b88e7827c0b812e91049874da5a80b4589af0d2
+Copying blob sha256:564f64065b22c22c83bb409e77ec9edc08c68db43ba4ff2a8002c6ec3cdcc5e4
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4a1cb1e455433e76a0cdbac6c8a7e5e941f897158f110c2891dce8f2420bbf87
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:74d5005419f82d220a8ee4651aa8fe9aa560f83b6bcd820c8d612f0f69ee4748
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:e23501635768c3e88374ea6eb1a7b1b37941e02e1fcb74767a2b743a58ee1c9a
+Copying blob sha256:f81b0d4b67a16705370f0ac62def6b6e656ac7cd507a0bd174a4ca3877395ba1
+Copying blob sha256:61e88f9ef15a7970980bf2f864581f4566adb9f8802d3c50e1b4100b16ae849e
+Copying blob sha256:70409d912dcd9983374d6d3da9af7b7d12ba9cea849c3e5d39abb643b5ccee6e
+Copying blob sha256:79d1a5a8241aaf3d2977653e9ea1683c30f0ad6490b3fe766403c502de7ab38b
+Copying blob sha256:347e90e17b394358ce04bfef0c7e60b24089f02b82d2f46626d86da081208672
+Copying blob sha256:cf0172e9269912bb18676133fbadb225451ef352a302600034b9355da7f72e82
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:7cd76bcd8c2739208bf464c67f8cca28f8d468850b04008e4f700d101ebd29bf
+Copying blob sha256:1bdbe47140ae6d688db77f699770a7968e276edc59a92b0a509906de798e2a2b
+Copying blob sha256:f9d0218d63363b45bba9d562ddb3631c169401a1fa5888887d5d08c2e4256e7c
+Copying blob sha256:49b4351229816ce28587afaa7196ae1431b129bd2280991d537ce4664cf32ad1
+Copying blob sha256:9c093aa5e864a8fda5f731c8d32fcf2245d97c4bceeb35d3cf5d1894bce04899
+Copying blob sha256:2191a49150e5215d56b274a49d7ec68ed705611175872e3ef5dc0809dc768a14
+Copying blob sha256:2519ab266c9b2db49819c04207014e2da292aca5a2ea805b6e7c63336894b204
+Copying blob sha256:c4a0a6f8cebccc105e7e0fe7de5559221f16b944af6b732360d7bac150807bad
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:432ee0c32f17d559a98f650c556b54817b49812b6bd1e0c40e95720839dc0442
+Copying blob sha256:cd991fd11fbaee29f3ecffd6f64e70b88998da5352d71c20dc5536ad1cf2f8ab
+Copying blob sha256:0481c19dd14962ce7255735ff603ccfb6a649c05a97ca9ee0c93dba2e9d7e0e1
+Copying blob sha256:9c25e60458bad81a0fd8de34c8c4a6a6e80ae2e65fa472ecf0b91963f45195b0
+Copying blob sha256:a5a86b66e2086a7d99db0ddf6159edfc1d7022dfa2f39793d5263e44bca2ac64
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:383c9bfc58c8770881ec9023be766e17234ea3f0db50cbf570d9090110e55787
+Copying blob sha256:f6c963f8d9d48a22e2b56c348665d576d715eccbf1e9632fc2755fbb31a5005f
+Copying blob sha256:59dc57f32cd59ea46d2951251c20ae689574750cf512a3dcde50d08af686bb84
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:9da50f8569771ca0e3747ce912464ae4b479a228472a0608287ae7798d230ccd
+Copying blob sha256:3001b3af1eedcebfd4c682f02053b74cf376cc3da90eef3ae7548535447241b7
+Copying blob sha256:eff7b715d8d318d1a992a4d14a39d694c159bbfbb64627327a039a590c0be2a6
+Copying blob sha256:41c4470107d9483da09f4f44fee1984203e6a33c737f021ab82ad0ffe733d7fe
+Copying blob sha256:c4a5921f097bb9ea99c3f6fe0a9325ecd29787402b41beec99ee630807a013e3
+Copying blob sha256:d8c6dfc240106dd52898da1a5c54144951a1f29a527665d00e1f7308373aa0f5
+Copying blob sha256:25eaa993479feb1480313cf55ea94e79f15f11cbfb180cca260164eaf06da257
+Copying blob sha256:6e4008e7f5920525116af1746f1f7a6765ff5e00b776989eb25744282034867d
+Copying blob sha256:9796c3af50b3de4a6bd7a641713fceffde07944afa32936cff4dc5e5bc160361
+Copying blob sha256:bfa22fe3626c6b5a211be6fbee4546a21a1af862e28f7775bb71215be07ee8d6
+Copying blob sha256:678cddd904db2e0145638e36e4068e1f8d782ae868138093f8af1481ee60a1c4
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:629b83a8833295261e203923f615acd223dcf697959f577a88ecbe0ba02d1e37
+Copying blob sha256:8004412a9a1a59adb60dc4c3a617011b07b65a7ab76dbbdab371f96ce19c0e0b
+Copying blob sha256:7872d400d4da0fbe9343cf13a4980ba211bf0babe1cbf5b06afc437ee61f4e8b
+Copying blob sha256:03885eae9d285561a308ac98e162968ac14439bb0abe0893df2fdcdce803d297
+Copying blob sha256:83e7b9901a84bb741db54391087aae50e9d10722987692ae29f3cd55edf0cc29
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:541b1dac1d5d503b280da26e3aeb37e3b13b884a70ea0fc10b8eb6c2c928e437
+Copying blob sha256:1a2fb6465e8356ae302bcfd395af63f58c3d50dead05618f6dc413f0ac9ffa85
+Copying blob sha256:7377f10964ee63f4c0f1846a6a25b47b818bad5060662843e8f7ae030e4dcf89
+Copying blob sha256:58f969d2b5d3e9ebf3d49d585ef9cb7801f67e1189d009c65efb60523b757fd3
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:c2b17a08946af09ea40e30482ed2dd6b8f8c56ae8d199be74ad06aaf8f4a3b17
+Copying blob sha256:d150453d22f7dee9d737b7a6799e688b7bcdd4ad7de2b4055281cbd0ea7486c5
+Copying blob sha256:c8b354ffc638ea856dfd9b1c8ba5fa23340ef8e4a7403d1d620033602b2168f9
+Copying blob sha256:a472f83799359ad5b6dc2f79cbd38c8b585806779f96426093ed7be8bf517d88
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:e764fe561a3b30edec4267e4514aa3b581440b5e7767b22108203c473ffc0ff5
+Copying blob sha256:6eaa9d0b346847a8b8fff7f64242deaeea9a0bec7e0b1b23f76da47f8fb9e726
+Copying blob sha256:ea9cce9e313ca58cfc6b025bf87975269abc3aeaa4221d88bd1b04cdd6ddd687
+Copying blob sha256:ed0c7ff1309d846f85db0097c6994c11985f30a8e984bb1dfae6a06ed43f2b5e
+Copying blob sha256:53be416ef73f5fe2062a157838b0cc6c803b345c4adb04ce3a9e5e857720719e
+Copying blob sha256:2341bac6982b5699544f7fba01bb14e059e335157f8c6333d46371c505d1e245
+Copying blob sha256:90c7e33683a800fb99820f44160b7664bf6e22575d6b12ba31ffc82cd0cba094
+Copying blob sha256:670e5f44cfad4222ebef39b9981bee420dbfacfbac888046199c2a1d3d626198
+Copying blob sha256:22b00d9654a77b98693998a42bc05750160a2274a5523cdb26f88e666066a700
+Copying blob sha256:d7b5ca34cafd15f1610a1a9f2f4d6063d57d53b2fb89130c7acd09542f8d46a5
+Copying blob sha256:8335612c646e77df040bb766608884ee989c17b03b5df6c50c58e63f5558ac35
+Copying blob sha256:1cf8bd523d73591624bf34328c4f249dc65f0c65a84e8b92dca49336f98fa8a7
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:5d8c34d5ce918496479222540506f02ef0c6338a30dff3037dc66198051c3b93
+Copying blob sha256:5dc92a652286509f30d03a81a53a88acfe4ef4d007ac2758b3e01efca1cb743c
+Copying blob sha256:8d212e3b7e7b4612bd9a138b2eb9fc8a72681691034e195596e70b3db3c7e1e9
+Copying blob sha256:7e7f587bfc7003eefe0bbe46316624dba1a02ab1b24b2900417d2e4e690bf25f
+Copying blob sha256:90b5c54dc0dcd0a77a42c02976bd6a808a118aa67bb9cd8b702d7a30e0ff4336
+Copying blob sha256:44e4aeb705a5366c265a31483ec126a96aa878f2688afc5f1ab0fddad44e8b8d
+Copying blob sha256:34bacf8d7ae496bdb491618fd363970ab6bb6bb4b599ce093a121a2904bfa14e
+Copying blob sha256:5a7e04834485a5eac9cfa449421d013f81c098f7e006faf0526e2e0f8625b921
+Copying blob sha256:534f7b5890a43a51c344f77b07894e789ef22d7d05c7c5b369b74daa2954061e
+Copying blob sha256:0810ab540a2320c355020adc5c4889304242fceebb5761e0206dd000bf009506
+Copying blob sha256:4137693239ee58937eeb9007d7e5008846a098194889104d95fbd8a98e8f08ec
+Copying blob sha256:8d595c6240453cf15f91a825da169f93968722a978bdca5d79ec5d915ba0a61d
+Copying blob sha256:cf0f7771aadd10c670979650eeecd27d27e54849a2db052103e0acffc4570539
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:adc2435b7e9e8ae44828278c73e71450a06d53bb0cc1e479c55a4ae21d9d5fc5
+Copying config sha256:4d82e79763d77c02056b12b4456baf4a6ff845860fcc84d551b7739ed77aec20
+Writing manifest to image destination
+Unpacking OCI image
+   • unpacking rootfs ...     
+   • ... done                 
+   • unpacked image rootfs: /tmp/task-data/ta-01M9H82932XSZFEYCWJBJAQ53B/registry-unpackvlEJmJ
+Copied image in 134.38s
+Saving image...
+Image saved, took 70.72s
+
+Built image im-mNkR6hx4E64jW9lJjwhs97 in 677.40s
+
+
+Building image im-d1hjgyjNluHKsicJIvHcIm
+
+=> Step 0: FROM base
+
+=> Step 1: ENTRYPOINT []
+Saving image...
+Image saved, took 5.61s
+
+Built image im-d1hjgyjNluHKsicJIvHcIm in 10.55s
+
+
+Building image im-FyDGxaGG1YPYzqRtoLjRFJ
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/scratch/hf
+
+=> Step 2: ENV PYTHONDONTWRITEBYTECODE=1
+Saving image...
+Image saved, took 3.78s
+
+Built image im-FyDGxaGG1YPYzqRtoLjRFJ in 6.48s
+
+
+Building image im-tmIdXkVPeMkAP3FLCQ7AoJ
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 3.98s
+
+Built image im-tmIdXkVPeMkAP3FLCQ7AoJ in 15.65s
+
+
+Building image im-BOLfbM63EzartqPnaGUwPU
+
+=> Step 0: FROM base
+
+=> Step 1: RUN git clone -q -b opt-mistral /opt.bundle /checkout && test "$(git -C /checkout rev-parse HEAD)" = 712a9adb90f19fff00e89bebaf7933a48baa8151 && git -C /checkout cat-file -e f46dfdbb0bd1217101ed308fd449485d0602d01e:scripts/benchmarks/reference/compare.py && git -C /checkout status --short && rm /opt.bundle
+Saving image...
+Image saved, took 5.00s
+
+Built image im-BOLfbM63EzartqPnaGUwPU in 14.69s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /private/tmp/claude-501/s/640252486734/scratchpad/opt_profile/modal_compare.
+│   py
+├── ✓ Uploaded 
+│   /private/tmp/claude-501/s/640252486734/scratchpad/opt_profile/opt.bundle
+└── ✓ Created Function compare.
+ENV {"gpu": {"exit": 0, "out": "NVIDIA B200, 183359 MiB\n", "err": ""}, "cpu_model": {"exit": 0, "out": "model name\t: unknown\n18\n", "err": ""}, "affinity": 34, "head": {"exit": 0, "out": "712a9adb90f19fff00e89bebaf7933a48baa8151\n", "err": ""}, "status": {"exit": 0, "out": "", "err": ""}}
+[compare] scratch root /scratch/ref (from --root)
+[compare] mistral-small-4-tokenization-cpu16: 6 measured launches and 2 discarded warm-up launches, each a cold tokenization run over the whole sample on 16 pinned CPUs. A launch an earlier run of the same base, head and kit finished is read back.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+{
+ "repo": "HuggingFaceFW/fineweb-edu",
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "file": "sample/10BT/000_00000.parquet",
+ "rows": 100000,
+ "columns": [
+  "id",
+  "text"
+ ],
+ "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+ "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+}
+
+[1AFetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 11 files:   9%|▉         | 1/11 [00:00<00:01,  9.58it/s]
+[1AFetching 11 files:  82%|████████▏ | 9/11 [00:00<00:00, 43.52it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 11.75it/s]
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/warm-up-head
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/warm-up-base
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/base-1
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/head-1
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/head-2
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/base-2
+[compare] mistral-small-4-tokenization-cpu16 whole sample base in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/base-3
+[compare] mistral-small-4-tokenization-cpu16 whole sample head in /scratch/ref/results/mistral-small-4-tokenization-cpu16/sample/head-3
+mistral-small-4-tokenization-cpu16: base f46dfdbb0bd1, head 712a9adb90f1
+CPU only: 16 map workers on CPUs 0-15
+point                   base text-tokens/s  head text-tokens/s  speedup  checks
+whole sample                   7,242,221.1        11,535,210.0    1.593  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.593 (+59.3%, 1 points outside noise)
+[compare] wrote /scratch/ref/results/mistral-small-4-tokenization-cpu16/result.json
+RUN {"exit": 0, "seconds": 277.8}
+REPORT_BEGIN
+mistral-small-4-tokenization-cpu16: base f46dfdbb0bd1, head 712a9adb90f1
+CPU only: 16 map workers on CPUs 0-15
+point                   base text-tokens/s  head text-tokens/s  speedup  checks
+whole sample                   7,242,221.1        11,535,210.0    1.593  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok
+gain (geometric mean over 1 of 1 points): 1.593 (+59.3%, 1 points outside noise)
+
+result:
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 3
+  baseline: 7242221.1
+  value: 11535210.0
+  conditions: 'reference row mistral-small-4-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 3 interleaved
+    repeats per side, base f46dfdbb0bd1217101ed308fd449485d0602d01e, gain 1.5928 (+59.28%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
+    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
+    head''s warm-up launch: whole sample 28.6/23.1, 21.8. Seconds the head''s median saves in the clock and from launch to
+    exit: whole sample 5.4/5.5. The head''s warm-up launch in the clock over its measured median: whole sample 0.95. CPU seconds
+    in the clock per pinned CPU and second, the median base/head: whole sample 0.72/0.64 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 7242221.1
+    value: 11535210.0
+
+
+REPORT_END 
+wrote /private/tmp/claude-501/s/640252486734/scratchpad/opt_profile/compare_result.json; container 281.1 s; run {'exit': 0, 'seconds': 277.8}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/abdelrahmanmagdii/main/ap-a3UDFB0uxTwstjTQudEiHZ
+exit 0

@@ -1,0 +1,81 @@
+{
+ "measure_exit": 0,
+ "rows": 6250,
+ "class": "TokenizersBackend",
+ "model_input_names": [
+  "input_ids",
+  "attention_mask"
+ ],
+ "per_row_call": {
+  "wall": 13.415,
+  "cpu": 13.18
+ },
+ "tokens": 6649922,
+ "batched_call_64": {
+  "wall": 13.335,
+  "cpu": 13.11,
+  "equal": true
+ },
+ "batched_call_256": {
+  "wall": 12.983,
+  "cpu": 12.77,
+  "equal": true
+ },
+ "batched_call_1000": {
+  "wall": 12.459,
+  "cpu": 12.25,
+  "equal": true
+ },
+ "batched_call_256_no_mask": {
+  "wall": 12.348,
+  "cpu": 12.13,
+  "equal": true
+ },
+ "backend_fast_256": {
+  "wall": 11.102,
+  "cpu": 10.9,
+  "equal": true
+ },
+ "backend_offsets_256": {
+  "wall": 14.381,
+  "cpu": 14.1,
+  "equal": true
+ },
+ "backend_fast_256_encode_only": {
+  "wall": 11.719,
+  "cpu": 11.52
+ },
+ "to_arrow_direct": {
+  "wall": 0.368,
+  "cpu": 0.36
+ },
+ "to_arrow_numpy": {
+  "wall": 0.195,
+  "cpu": 0.19
+ },
+ "to_arrow_python_lists": {
+  "wall": 0.486,
+  "cpu": 0.48
+ },
+ "arrow_equal": true,
+ "arrow_schema": "input_ids: list<item: int32>;   child 0, item: int32; attention_mask: list<item: int8>;   child 0, item: int8",
+ "empty_batch_schema": "input_ids: list<item: int32>\n  child 0, item: int32",
+ "gigatoken_version": "?",
+ "gigatoken_build": {
+  "wall": 1.355,
+  "cpu": 1.34
+ },
+ "gigatoken_single_type": "list of int",
+ "gigatoken_per_row": {
+  "wall": 0.699,
+  "cpu": 0.68,
+  "equal": true
+ },
+ "gigatoken_batch_type": "list of list len 256",
+ "gigatoken_batched_256": {
+  "wall": 0.642,
+  "cpu": 0.63,
+  "equal": true
+ },
+ "gigatoken_call_source": "    def __call__(\n        self,\n        text: str | Iterable[str] | None = None,\n        text_pair: str | None = None,\n        add_special_tokens: bool = True,\n        padding: bool | str = False,\n        truncation: bool | str | None = None,\n        max_length: int | None = None,\n        return_tensors: str | None = None,\n        return_attention_mask: bool | None = None,\n        **kwargs: Any,\n    ) -> BatchEncoding:\n        self._check_call_args(text_pair, padding, truncation, max_length, return_tensors, kwargs)\n        if text is None:\n            raise ValueError(\"text must be provided\")\n        with_mask = return_attention_mask is None or return_attention_mask\n        truncate = truncation in (True, \"longest_first\")\n        if padding in (True, \"longest\", \"max_length\"):\n            return self._padded_encoding(\n                text,\n                add_special_tokens,\n                pad_to_max_length=padding == \"max_length\",\n                truncate=truncate,\n                max_length=max_length,\n                return_tensors=return_tensors,\n                with_mask=with_mask,\n            )\n        prefix, suffix = self._specials(add_special_tokens)\n        cap = self._content_cap(max_length, prefix, suffix) if truncate else None\n        if return_tensors is not None:\n            return self._tensor_encoding(text, prefix, suffix, cap, return_tensors, with_mask)\n        if isinstance(text, str):\n            ids = self._tokenizer.encode(text)\n            if cap is not None and len(ids) > cap:\n                ids = ids[len(ids) - cap :] if self.truncation_side == \"left\" else ids[:cap]\n            ids = prefix + ids.tolist() + suffix\n            out = BatchEncoding(input_ids=ids)\n            if with_mask:\n                out[\"attention_mask\"] = [1] * len(ids)\n            return out\n        options = _WrapTruncate(\n            prefix=prefix,\n            suffix=suffix,\n            max_tokens=cap,\n            truncate_left=self.truncation_side == \"left\",\n        )\n        rows = self._tokenizer._encode_batch_list_compat(_as_list(text), options)\n        out = BatchEncoding(input_ids=rows)\n        if with_mask:\n            out[\"attention_mask\"] = [[1] * len(row) for row in rows]\n        return out\n"
+}

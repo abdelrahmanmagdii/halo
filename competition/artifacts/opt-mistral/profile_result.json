@@ -1,0 +1,1125 @@
+{
+ "kit_measure": {
+  "command": "scripts/benchmarks/reference/compare.py measure mistral-small-4-tokenization-cpu16",
+  "env": null,
+  "exit": 0,
+  "seconds": 132.1,
+  "REFERENCE_RESULT": {
+   "row": "mistral-small-4-tokenization-cpu16",
+   "point": null,
+   "unit": "text-tokens/s",
+   "rate": 3363933.4778441894,
+   "seconds": 62.4,
+   "batch_digests_sha256": "e9d042ae40e72f0aa2ef4b7bd7c3b31da081e2de6c58326f3dcd733cc5b410d9",
+   "tokenizer_sha256": "c97c4d00511df22846e9a39c2f164de0716f63188ad7874fe29e67283920110c",
+   "sample_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+   "workers": 16,
+   "cpus_pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "digest_columns": [
+    "input_ids"
+   ],
+   "world_size": null,
+   "gpu_name": null,
+   "data_sha256": {
+    "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5",
+    "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf"
+   }
+  }
+ },
+ "topology": {
+  "command": "/probe/prof.py topology",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d"
+  },
+  "exit": 0,
+  "seconds": 44.6,
+  "PROFILE_RESULT": {
+   "cpu_count": 34,
+   "affinity": 34,
+   "cpuinfo_processors": 34,
+   "model_name": "unknown",
+   "siblings": "34",
+   "cpu_cores": "34",
+   "distinct_core_ids": 34,
+   "cpu0_thread_siblings": "0",
+   "spin_unpinned": [
+    {
+     "procs": 1,
+     "loops_per_wall_s_per_proc": 28140000,
+     "cpu_s_per_proc": 1.97
+    },
+    {
+     "procs": 8,
+     "loops_per_wall_s_per_proc": 26543125,
+     "cpu_s_per_proc": 1.97
+    },
+    {
+     "procs": 16,
+     "loops_per_wall_s_per_proc": 25934688,
+     "cpu_s_per_proc": 1.97
+    },
+    {
+     "procs": 32,
+     "loops_per_wall_s_per_proc": 23986562,
+     "cpu_s_per_proc": 1.96
+    }
+   ],
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "spin_pinned16": [
+    {
+     "procs": 1,
+     "loops_per_wall_s_per_proc": 28455000,
+     "cpu_s_per_proc": 1.97
+    },
+    {
+     "procs": 8,
+     "loops_per_wall_s_per_proc": 27971875,
+     "cpu_s_per_proc": 1.97
+    },
+    {
+     "procs": 16,
+     "loops_per_wall_s_per_proc": 29349688,
+     "cpu_s_per_proc": 1.96
+    }
+   ]
+  }
+ },
+ "base16": {
+  "command": "/probe/prof.py base16",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d"
+  },
+  "exit": 0,
+  "seconds": 61.0,
+  "PROFILE_RESULT": {
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "traced": true,
+   "cache_files": [
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00000_of_00016.arrow",
+     "mb": 33.3
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00001_of_00016.arrow",
+     "mb": 31.2
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00002_of_00016.arrow",
+     "mb": 31.9
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00003_of_00016.arrow",
+     "mb": 37.7
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00004_of_00016.arrow",
+     "mb": 33.0
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00005_of_00016.arrow",
+     "mb": 30.4
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00006_of_00016.arrow",
+     "mb": 32.4
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00007_of_00016.arrow",
+     "mb": 34.6
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00008_of_00016.arrow",
+     "mb": 32.6
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00009_of_00016.arrow",
+     "mb": 32.4
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00010_of_00016.arrow",
+     "mb": 33.2
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00011_of_00016.arrow",
+     "mb": 33.6
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00012_of_00016.arrow",
+     "mb": 32.5
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00013_of_00016.arrow",
+     "mb": 30.3
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00014_of_00016.arrow",
+     "mb": 31.5
+    },
+    {
+     "file": "cache-9eae8740186d2c831aaa419148920ea8_00015_of_00016.arrow",
+     "mb": 33.3
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00000_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00001_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00002_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00003_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00004_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00005_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00006_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00007_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00008_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00009_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00010_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00011_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00012_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00013_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00014_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-911228ca71aa00a91fe5e9cb9a9ff655_00015_of_00016.arrow",
+     "mb": 0.1
+    }
+   ],
+   "clock_s": 29.652,
+   "tokenizer_load_s": 1.406,
+   "sample_load_s": 1.444,
+   "tokenize_dataset_s": 26.801,
+   "kit_stages": {
+    "load": 2.853,
+    "map operation (tokenizing train)": 19.935,
+    "filter operation (filtering train)": 6.853,
+    "write": 0.005
+   },
+   "kit_cpu": {
+    "cpu_seconds": 342.14,
+    "cgroup_cpu_seconds": null,
+    "cgroup_outside_run": null
+   },
+   "cpu_share_of_16": 0.721,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 3529004,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+   "features": "{'input_ids': List(Value('int32')), 'attention_mask': List(Value('int8'))}",
+   "arrow_schema": "input_ids: list<item: int32>;   child 0, item: int32; attention_mask: list<item: int8>;   child 0, item: int8; -- schema metadata --; huggingface: '{\"info\": {\"features\": {\"input_ids\": {\"feature\": {\"dtype\": \"' + 181",
+   "input_features": "{'id': Value('string'), 'text': Value('string')}",
+   "input_rows": 100000,
+   "spans": {
+    "map": {
+     "wall_s": 19.938,
+     "parent_cpu_s": 2.82,
+     "children_cpu_s": 256.57
+    },
+    "filter": {
+     "wall_s": 6.859,
+     "parent_cpu_s": 1.37,
+     "children_cpu_s": 78.59
+    }
+   },
+   "map_processes": {
+    "processes": 17,
+    "first_seen_after_call_s": {
+     "min": 0.36,
+     "median": 1.08,
+     "max": 1.35
+    },
+    "last_seen_before_return_s": {
+     "min": 0.13,
+     "median": 0.13,
+     "max": 0.34
+    },
+    "alive_s": {
+     "min": 18.25,
+     "median": 18.72,
+     "max": 19.44
+    },
+    "cpu_s": {
+     "min": 2.96,
+     "median": 15.67,
+     "max": 17.58
+    },
+    "sum_cpu_s": 255.41
+   },
+   "map_workers": {
+    "workers": 16,
+    "calls_seen": 99328,
+    "start_after_call_s": {
+     "min": 2.021,
+     "median": 2.469,
+     "max": 2.797
+    },
+    "cpu_before_first_row_s": {
+     "min": 0.79,
+     "median": 0.83,
+     "max": 0.9
+    },
+    "busy_wall_s": {
+     "min": 14.05,
+     "median": 15.298,
+     "max": 17.29
+    },
+    "busy_cpu_s": {
+     "min": 13.38,
+     "median": 14.59,
+     "max": 16.47
+    },
+    "sum_busy_cpu_s": 234.47,
+    "last_row_before_return_s": {
+     "min": 0.515,
+     "median": 2.079,
+     "max": 3.274
+    }
+   },
+   "filter_processes": {
+    "processes": 17,
+    "first_seen_after_call_s": {
+     "min": 0.11,
+     "median": 0.92,
+     "max": 0.92
+    },
+    "last_seen_before_return_s": {
+     "min": 0.2,
+     "median": 0.2,
+     "max": 0.41
+    },
+    "alive_s": {
+     "min": 5.53,
+     "median": 5.74,
+     "max": 6.55
+    },
+    "cpu_s": {
+     "min": 0.29,
+     "median": 4.72,
+     "max": 5.46
+    },
+    "sum_cpu_s": 76.56
+   },
+   "filter_workers": {
+    "workers": 16,
+    "calls_seen": 99328,
+    "start_after_call_s": {
+     "min": 1.737,
+     "median": 1.851,
+     "max": 1.999
+    },
+    "cpu_before_first_row_s": {
+     "min": 0.8,
+     "median": 0.91,
+     "max": 1.04
+    },
+    "busy_wall_s": {
+     "min": 3.676,
+     "median": 3.961,
+     "max": 4.561
+    },
+    "busy_cpu_s": {
+     "min": 3.57,
+     "median": 3.86,
+     "max": 4.45
+    },
+    "sum_busy_cpu_s": 61.59,
+    "last_row_before_return_s": {
+     "min": 0.349,
+     "median": 1.107,
+     "max": 1.399
+    }
+   },
+   "tokenize_dataset_outside_map_and_filter_s": 0.004
+  }
+ },
+ "base16prof": {
+  "command": "/probe/prof.py base16prof",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d"
+  },
+  "exit": 0,
+  "seconds": 59.9,
+  "PROFILE_RESULT": {
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "traced": false,
+   "cache_files": [
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00000_of_00016.arrow",
+     "mb": 33.3
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00001_of_00016.arrow",
+     "mb": 31.2
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00002_of_00016.arrow",
+     "mb": 31.9
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00003_of_00016.arrow",
+     "mb": 37.7
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00004_of_00016.arrow",
+     "mb": 33.0
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00005_of_00016.arrow",
+     "mb": 30.4
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00006_of_00016.arrow",
+     "mb": 32.4
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00007_of_00016.arrow",
+     "mb": 34.6
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00008_of_00016.arrow",
+     "mb": 32.6
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00009_of_00016.arrow",
+     "mb": 32.4
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00010_of_00016.arrow",
+     "mb": 33.2
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00011_of_00016.arrow",
+     "mb": 33.6
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00012_of_00016.arrow",
+     "mb": 32.5
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00013_of_00016.arrow",
+     "mb": 30.3
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00014_of_00016.arrow",
+     "mb": 31.5
+    },
+    {
+     "file": "cache-6ab65722edd66e39dd8fb95c7ddc03d3_00015_of_00016.arrow",
+     "mb": 33.3
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00000_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00001_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00002_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00003_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00004_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00005_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00006_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00007_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00008_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00009_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00010_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00011_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00012_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00013_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00014_of_00016.arrow",
+     "mb": 0.1
+    },
+    {
+     "file": "cache-0ba5b96ce5b6851e9475f59e8765e81c_00015_of_00016.arrow",
+     "mb": 0.1
+    }
+   ],
+   "clock_s": 31.095,
+   "tokenizer_load_s": 1.181,
+   "sample_load_s": 1.238,
+   "tokenize_dataset_s": 28.676,
+   "kit_stages": {
+    "load": 3.009,
+    "map operation (tokenizing train)": 21.365,
+    "filter operation (filtering train)": 6.711,
+    "write": 0.003
+   },
+   "kit_cpu": {
+    "cpu_seconds": 368.53,
+    "cgroup_cpu_seconds": null,
+    "cgroup_outside_run": null
+   },
+   "cpu_share_of_16": 0.741,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 3365209,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82",
+   "features": "{'input_ids': List(Value('int32')), 'attention_mask': List(Value('int8'))}",
+   "arrow_schema": "input_ids: list<item: int32>;   child 0, item: int32; attention_mask: list<item: int8>;   child 0, item: int8; -- schema metadata --; huggingface: '{\"info\": {\"features\": {\"input_ids\": {\"feature\": {\"dtype\": \"' + 181",
+   "input_features": "{'id': Value('string'), 'text': Value('string')}",
+   "input_rows": 100000,
+   "spans": {
+    "map": {
+     "wall_s": 21.956,
+     "parent_cpu_s": 4.14,
+     "children_cpu_s": 282.1
+    },
+    "filter": {
+     "wall_s": 6.716,
+     "parent_cpu_s": 1.51,
+     "children_cpu_s": 78.39
+    }
+   },
+   "map_processes": {
+    "processes": 17,
+    "first_seen_after_call_s": {
+     "min": 1.09,
+     "median": 1.94,
+     "max": 1.94
+    },
+    "last_seen_before_return_s": {
+     "min": 0.22,
+     "median": 0.22,
+     "max": 0.42
+    },
+    "alive_s": {
+     "min": 19.6,
+     "median": 19.8,
+     "max": 20.65
+    },
+    "cpu_s": {
+     "min": 4.19,
+     "median": 17.12,
+     "max": 18.73
+    },
+    "sum_cpu_s": 279.75
+   },
+   "filter_processes": {
+    "processes": 17,
+    "first_seen_after_call_s": {
+     "min": 0.23,
+     "median": 1.04,
+     "max": 1.04
+    },
+    "last_seen_before_return_s": {
+     "min": 0.25,
+     "median": 0.25,
+     "max": 0.25
+    },
+    "alive_s": {
+     "min": 5.43,
+     "median": 5.43,
+     "max": 6.23
+    },
+    "cpu_s": {
+     "min": 0.46,
+     "median": 4.73,
+     "max": 5.33
+    },
+    "sum_cpu_s": 76.19
+   },
+   "tokenize_dataset_outside_map_and_filter_s": 0.004,
+   "cprofile_cumulative": [
+    "",
+    "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+    "       12    0.001    0.000   45.641    3.803 threading.py:1115(join)",
+    "       12    0.000    0.000   45.639    3.803 threading.py:1153(_wait_for_tstate_lock)",
+    "        1    0.000    0.000   28.675   28.675 tokenization.py:107(_drop_rejected_rows)",
+    "        2    0.001    0.000   28.673   14.337 prof.py:188(wrapper)",
+    "        2    0.000    0.000   28.083   14.042 coordinated_map.py:267(_cached_map_or_filter)",
+    "        2    0.000    0.000   28.083   14.041 coordinated_map.py:391(coordinated_dataset_operation)",
+    "        2    0.000    0.000   28.080   14.040 coordinated_map.py:375(run_load_rank_first)",
+    "        2    0.000    0.000   28.077   14.039 coordinated_map.py:357(_run_or_record)",
+    "        2    0.001    0.000   28.075   14.037 coordinated_map.py:221(<lambda>)",
+    "        2    0.003    0.002   27.671   13.835 arrow_dataset.py:3216(map)",
+    "4890/4861    0.025    0.000   27.330    0.006 connection.py:205(send)",
+    "     4733    0.026    0.000   26.994    0.006 py_utils.py:594(iflatmap_unordered)",
+    "        2    0.000    0.000   26.792   13.396 pool.py:659(join)",
+    "4932/4907    0.016    0.000   26.156    0.005 connection.py:409(_send_bytes)",
+    "4948/4923    0.007    0.000   26.131    0.005 connection.py:384(_send)",
+    "4948/4923    0.460    0.000   26.117    0.005 {built-in method posix.write}",
+    "     4814    0.009    0.000   26.073    0.005 <string>:1(get)",
+    "     4816    0.026    0.000   25.919    0.005 managers.py:815(_callmethod)",
+    "      6/2    0.000    0.000   25.671   12.836 threading.py:1016(_bootstrap)",
+    "      6/2    0.000    0.000   25.671   12.835 threading.py:1056(_bootstrap_inner)",
+    "      6/2    0.004    0.001   25.671   12.835 threading.py:999(run)",
+    "        2    0.000    0.000   25.671   12.835 pool.py:527(_handle_tasks)",
+    "        1    0.000    0.000   21.367   21.367 coordinated_map.py:331(coordinated_map)",
+    "        2    0.013    0.006   18.571    9.285 pool.py:506(_handle_workers)",
+    "    69/19    0.000    0.000    6.758    0.356 fingerprint.py:436(wrapper)",
+    "        1    0.000    0.000    6.716    6.716 coordinated_map.py:346(coordinated_filter)",
+    "     67/2    0.003    0.000    6.713    3.356 arrow_dataset.py:551(wrapper)",
+    "        1    0.000    0.000    6.711    6.711 arrow_dataset.py:4149(filter)",
+    "",
+    ""
+   ],
+   "cprofile_tottime": [
+    "",
+    "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+    "   9792/6   21.590    0.002    0.000    0.000 {built-in method posix.read}",
+    "  599/158    0.875    0.001    0.128    0.001 {method 'acquire' of '_thread.lock' objects}",
+    "        2    0.530    0.265    0.585    0.293 map_cache_key.py:139(_tokenizer_identity)",
+    "     2506    0.504    0.000    0.515    0.000 {method 'read' of '_io.TextIOWrapper' objects}",
+    "4948/4923    0.460    0.000   26.117    0.005 {built-in method posix.write}",
+    "       34    0.455    0.013    0.764    0.022 {built-in method posix.fork}",
+    "      788    0.313    0.000    0.314    0.000 {built-in method posix.waitpid}",
+    "7648/2636    0.223    0.000    0.783    0.000 pathlib.py:199(_select_from)",
+    "63931/5142    0.196    0.000    1.227    0.000 pickle.py:529(save)",
+    "  137/136    0.158    0.001    1.036    0.008 threading.py:323(wait)",
+    "    68/66    0.153    0.002    0.065    0.001 {method 'poll' of 'select.poll' objects}",
+    "3108/2097    0.138    0.000    0.341    0.000 {method '__reduce_ex__' of 'object' objects}",
+    "   183097    0.129    0.000    0.129    0.000 {built-in method builtins.id}",
+    "2508/2507    0.121    0.000    0.240    0.000 {built-in method _io.open}",
+    "   150346    0.119    0.000    0.119    0.000 {method 'write' of '_io.BytesIO' objects}",
+    "     2636    0.113    0.000    0.192    0.000 pathlib.py:1061(_scandir)",
+    "        1    0.109    0.109    0.109    0.109 {method 'to_str' of 'tokenizers.Tokenizer' objects}",
+    "       34    0.099    0.003    0.964    0.028 popen_fork.py:62(_launch)",
+    "     2506    0.094    0.000    1.877    0.001 pathlib.py:1024(read_text)",
+    "41647/41642    0.075    0.000    0.165    0.000 pickle.py:485(memoize)",
+    "63931/5142    0.071    0.000    1.242    0.000 _dill.py:376(save)",
+    "     2638    0.068    0.000    0.070    0.000 {built-in method posix.scandir}",
+    "       34    0.065    0.002    0.083    0.002 _api.py:2081(_resume_parent_after_fork)",
+    "     2506    0.064    0.000    0.309    0.000 pathlib.py:1007(open)",
+    "    27312    0.063    0.000    0.214    0.000 pickle.py:845(save_str)",
+    "    69099    0.054    0.000    0.110    0.000 pickle.py:211(commit_frame)",
+    "     4866    0.050    0.000    0.052    0.000 _dill.py:445(__init__)",
+    "    77024    0.050    0.000    0.063    0.000 process.py:234(ident)",
+    "",
+    ""
+   ]
+  }
+ },
+ "contention": {
+  "command": "/probe/prof.py contention",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d"
+  },
+  "exit": 0,
+  "seconds": 95.6,
+  "PROFILE_RESULT": {
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "shard_rows": 6250,
+   "attrs": [
+    "async_decode_batch",
+    "async_encode",
+    "async_encode_batch",
+    "async_encode_batch_fast",
+    "encode",
+    "encode_batch",
+    "encode_batch_fast",
+    "encode_special_tokens"
+   ],
+   "procs1_chunkall": {
+    "group_wall_s": 11.17,
+    "wall_s": 10.696,
+    "cpu_s": 10.51,
+    "encode_s": 10.11,
+    "convert_s": 0.585,
+    "tokens": 6649922
+   },
+   "procs1_chunk256": {
+    "group_wall_s": 9.23,
+    "wall_s": 9.118,
+    "cpu_s": 8.97,
+    "encode_s": 8.739,
+    "convert_s": 0.379,
+    "tokens": 6649922
+   },
+   "procs16_chunkall": {
+    "group_wall_s": 13.63,
+    "wall_s": 12.103,
+    "cpu_s": 11.826,
+    "encode_s": 10.892,
+    "convert_s": 1.211,
+    "tokens": 6649922
+   },
+   "procs16_chunk256": {
+    "group_wall_s": 10.91,
+    "wall_s": 9.865,
+    "cpu_s": 9.7,
+    "encode_s": 9.477,
+    "convert_s": 0.389,
+    "tokens": 6649922
+   },
+   "procs16_chunk32": {
+    "group_wall_s": 10.44,
+    "wall_s": 9.561,
+    "cpu_s": 9.401,
+    "encode_s": 9.229,
+    "convert_s": 0.331,
+    "tokens": 6649922
+   },
+   "procs8_chunk256": {
+    "group_wall_s": 10.24,
+    "wall_s": 9.525,
+    "cpu_s": 9.319,
+    "encode_s": 9.14,
+    "convert_s": 0.385,
+    "tokens": 6649922
+   }
+  }
+ },
+ "rayon_sequential_1024": {
+  "command": "/probe/prof.py rayon",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+   "VARIANT": "sequential",
+   "CHUNK": "1024"
+  },
+  "exit": 0,
+  "seconds": 57.8,
+  "PROFILE_RESULT": {
+   "variant": "sequential",
+   "chunk": 1024,
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "env": {
+    "TOKENIZERS_PARALLELISM": "true",
+    "RAYON_NUM_THREADS": "16"
+   },
+   "clock_s": 25.809,
+   "load_s": 2.567,
+   "encode_s": 13.126,
+   "convert_s": 10.115,
+   "cpu_s": 170.24,
+   "cpu_share_of_16": 0.412,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 4054488,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+  }
+ },
+ "rayon_sequential_4096": {
+  "command": "/probe/prof.py rayon",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+   "VARIANT": "sequential",
+   "CHUNK": "4096"
+  },
+  "exit": 0,
+  "seconds": 61.4,
+  "PROFILE_RESULT": {
+   "variant": "sequential",
+   "chunk": 4096,
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "env": {
+    "TOKENIZERS_PARALLELISM": "true",
+    "RAYON_NUM_THREADS": "16"
+   },
+   "clock_s": 26.123,
+   "load_s": 2.562,
+   "encode_s": 12.224,
+   "convert_s": 11.334,
+   "cpu_s": 175.28,
+   "cpu_share_of_16": 0.419,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 4005676,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+  }
+ },
+ "rayon_pipelined_1024": {
+  "command": "/probe/prof.py rayon",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+   "VARIANT": "pipelined",
+   "CHUNK": "1024"
+  },
+  "exit": 0,
+  "seconds": 50.6,
+  "PROFILE_RESULT": {
+   "variant": "pipelined",
+   "chunk": 1024,
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "env": {
+    "TOKENIZERS_PARALLELISM": "true",
+    "RAYON_NUM_THREADS": "16"
+   },
+   "clock_s": 18.059,
+   "load_s": 2.613,
+   "encode_s": 0.0,
+   "convert_s": 9.611,
+   "cpu_s": 184.25,
+   "cpu_share_of_16": 0.638,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 5794392,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+  }
+ },
+ "rayon_threads_256": {
+  "command": "/probe/prof.py rayon",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+   "VARIANT": "threads",
+   "CHUNK": "256"
+  },
+  "exit": 0,
+  "seconds": 54.2,
+  "PROFILE_RESULT": {
+   "variant": "threads",
+   "chunk": 256,
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "env": {
+    "TOKENIZERS_PARALLELISM": "false",
+    "RAYON_NUM_THREADS": "1"
+   },
+   "clock_s": 22.212,
+   "load_s": 2.689,
+   "encode_s": 0.0,
+   "convert_s": 0.0,
+   "cpu_s": 168.77,
+   "cpu_share_of_16": 0.475,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 4710937,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+  }
+ },
+ "pool_0": {
+  "command": "/probe/prof.py pool",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+   "CHUNK": "0"
+  },
+  "exit": 0,
+  "seconds": 50.4,
+  "PROFILE_RESULT": {
+   "chunk": 0,
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "clock_s": 17.547,
+   "load_s": 2.548,
+   "pool_start_s": 0.736,
+   "map_s": 13.806,
+   "pool_close_s": 0.43,
+   "read_back_s": 0.027,
+   "worker_wall_s": {
+    "min": 11.24,
+    "max": 13.77
+   },
+   "sum_worker_cpu_s": 194.05,
+   "children_cpu_s": 201.13,
+   "parent_cpu_s": 3.35,
+   "cpu_share_of_16": 0.728,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 5963633,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+  }
+ },
+ "pool_256": {
+  "command": "/probe/prof.py pool",
+  "env": {
+   "TREE": "/halo-tree",
+   "SAMPLE": "/scratch/ref/data/samples/HuggingFaceFW--fineweb-edu-87f09149ef47-100000.parquet",
+   "MODEL_DIR": "/scratch/hf/hub/models--mistralai--Mistral-Small-4-119B-2603/snapshots/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+   "CHUNK": "256"
+  },
+  "exit": 0,
+  "seconds": 47.3,
+  "PROFILE_RESULT": {
+   "chunk": 256,
+   "pinned": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "clock_s": 15.187,
+   "load_s": 2.452,
+   "pool_start_s": 0.67,
+   "map_s": 11.898,
+   "pool_close_s": 0.128,
+   "read_back_s": 0.04,
+   "worker_wall_s": {
+    "min": 9.37,
+    "max": 11.87
+   },
+   "sum_worker_cpu_s": 163.93,
+   "children_cpu_s": 167.19,
+   "parent_cpu_s": 3.11,
+   "cpu_share_of_16": 0.701,
+   "tokens": 104641091,
+   "rows": 100000,
+   "tokens_per_second": 6890321,
+   "content_sha256": "2302182d59ddcbff38381957cfbe464e72e473f94ac58835da16a0c783154a82"
+  }
+ },
+ "container_seconds": 715.6
+}
